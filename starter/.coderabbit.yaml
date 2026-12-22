@@ -13,5 +13,5 @@ reviews:
       instructions: "오탈자, 깨진 링크, 초보자가 이해하기 어려운 설명을 짚어 주세요."
     - path: "**/*.html"
       instructions: "접근성(alt, label), 시맨틱 태그 사용을 초급자 눈높이로 알려 주세요."
-    - path: "src/**/*.js"
-      instructions: "경계값(딱 맞는 시각, 정원과 같은 인원)이 맞는지, 테스트가 있는지 확인해 주세요."
+    - path: "app.js"
+      instructions: "경계값(빈칸, 딱 40자)이 맞는지, 테스트가 있는지 확인해 주세요."

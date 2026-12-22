@@ -6,7 +6,7 @@
 - `main`과 `develop`에 직접 push하지 못하게 막아요.
 
 ## 시작 전 상태
-- 카드 3-1의 `meeting-room`을 조원 모두 clone했어요.
+- 카드 3-1의 `team-portfolio`을 조원 모두 clone했어요.
 
 ## 한눈에 보기
 ```mermaid
@@ -50,13 +50,13 @@ git reset --hard origin/develop
 ```
 
 ### 5. 모두: 기능 브랜치로 합치기
-1. 조원 소개 파일을 각자 하나씩 만들어요.
+1. 맡고 싶은 일을 적은 파일을 각자 하나씩 만들어요.
    ```bash
    git switch -c feature/member-내아이디
    mkdir -p members
    echo "- 내이름: 맡고 싶은 일" > members/내아이디.md
    git add members
-   git commit -m "조원 소개 추가: 내아이디"
+   git commit -m "맡고 싶은 일 추가: 내아이디"
    git push -u origin feature/member-내아이디
    ```
 2. PR의 **base가 `develop`** 인지 보고 만들어요.

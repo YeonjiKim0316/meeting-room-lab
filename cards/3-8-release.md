@@ -56,10 +56,10 @@ git push origin v1.0
 저장소 **Releases → Draft a new release**에서 `v1.0`을 고르고 **Generate release notes → Publish release**를 눌러요.
 
 ### 6. 모두: 공개된 페이지 보기
-**Actions**의 **웹페이지 배포**가 초록이면 `https://조직이름.github.io/meeting-room/`을 열어요. 아래쪽에 `v1.0`이 보이면 성공이에요.
+**Actions**의 **웹페이지 배포**가 초록이면 `https://조직이름.github.io/team-portfolio/`을 열어요. 조원 카드와 아래쪽의 `v1.0`이 보이면 성공이에요.
 
 ## 다 됐는지 확인
-- 공개 주소와 Release 주소를 채팅에 올려요.
+- 조 포트폴리오 주소와 Release 주소를 채팅에 올려요.
 
 ## 막혔을 때
 - **`Branch "main" is not allowed to deploy to github-pages`**: **Settings → Environments → github-pages → Deployment branches**에 `main`을 추가하고, 실패한 실행에서 **Re-run jobs**를 눌러요.
