@@ -50,14 +50,14 @@ git reset --hard origin/develop
 ```
 
 ### 5. 모두: 기능 브랜치로 합치기
-1. 맡고 싶은 일을 적은 파일을 각자 하나씩 만들어요.
+1. 조에서 지키고 싶은 협업 약속을 각자 한 줄씩 써요. 4일차에 AI 규칙과 사이트 내용으로 다시 써요.
    ```bash
-   git switch -c feature/member-내아이디
-   mkdir -p members
-   echo "- 내이름: 맡고 싶은 일" > members/내아이디.md
-   git add members
-   git commit -m "맡고 싶은 일 추가: 내아이디"
-   git push -u origin feature/member-내아이디
+   git switch -c feature/promise-내아이디
+   mkdir -p promises
+   echo "- 리뷰는 하루 안에 달아요" > promises/내아이디.md
+   git add promises
+   git commit -m "협업 약속 추가: 내아이디"
+   git push -u origin feature/promise-내아이디
    ```
 2. PR의 **base가 `develop`** 인지 보고 만들어요.
 3. 다른 조원의 PR을 하나씩 승인하고 머지한 뒤 **Delete branch**를 눌러요.
@@ -65,7 +65,7 @@ git reset --hard origin/develop
    ```bash
    git switch develop
    git pull
-   git branch -d feature/member-내아이디
+   git branch -d feature/promise-내아이디
    ```
 
 ## 다 됐는지 확인

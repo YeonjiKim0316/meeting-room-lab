@@ -32,8 +32,16 @@ flowchart LR
        "커피",
      ],
    ```
-   `learned`, `works`, `github`도 같은 방법으로 바꿔요. `여기부터는 그대로 둬요` 아래는 고치지 않아요.
-3. 탐색기에서 `index.html`을 더블클릭해 브라우저로 확인해요. **밝게 / 어둡게** 버튼도 눌러 봐요.
+   `learned`도 같은 방법으로 바꿔요.
+3. `works`와 `github`에서는 주소의 `내아이디`를 내 아이디로 바꿔요. `github`를 바꾸면 내 GitHub 프로필 사진이 나와요.
+   ```js
+     works: [
+       { name: "이 포트폴리오", link: "https://github.com/내아이디/github-lesson" },
+     ],
+     github: "https://github.com/내아이디",
+   ```
+   `여기부터는 그대로 둬요` 아래는 고치지 않아요.
+4. 탐색기에서 `index.html`을 더블클릭해 브라우저로 확인해요. 사진이 나오는지, `만든 것`을 누르면 내 저장소가 열리는지 봐요. **밝게 / 어둡게** 버튼도 눌러 봐요.
 
 ### 2. 색 바꾸기
 `app.css` 위쪽의 `--main-color`를 `navy`처럼 좋아하는 색 이름으로 바꾸고 새로고침해요.
@@ -44,7 +52,7 @@ flowchart LR
 - [ ] 회사 정보와 고객 정보가 없어요.
 
 ```bash
-cd ~/Desktop/github-lesson
+cd ~/Desktop/git-class/github-lesson
 git add app.js app.css
 git commit -m "포트폴리오에 내 소개 넣기"
 git push
@@ -68,7 +76,8 @@ git push
 
 ## 막혔을 때
 - **화면에 내용이 하나도 안 나와요**: `app.js`에서 따옴표나 쉼표가 지워졌어요. VS Code의 빨간 밑줄을 보고, 모르겠으면 `git restore app.js`로 처음부터 다시 해요.
-- **`not a git repository`가 나와요**: 다른 폴더에 있어요. `cd ~/Desktop/github-lesson`을 먼저 쳐요.
+- **사진이 깨져요**: `github` 주소의 아이디가 맞는지 봐요.
+- **`not a git repository`가 나와요**: 다른 폴더에 있어요. `cd ~/Desktop/git-class/github-lesson`을 먼저 쳐요.
 - **404가 나와요**: 배포에 1~2분 걸려요. **Actions** 탭에서 `pages build and deployment`가 초록색인지 보고 새로고침해요.
 - **Branch 고르는 칸이 없어요**: Source가 **GitHub Actions**예요. **Deploy from a branch**로 바꿔요.
 - **예전 내용이 보여요**: `Ctrl+F5`(macOS `Cmd+Shift+R`)로 새로고침해요.

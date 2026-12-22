@@ -17,12 +17,12 @@ flowchart LR
 ## 따라 하기
 
 ### 1. 저장소와 이슈 정하기
-1. 짝 A의 `github-lesson`에서 해요.
-2. 이슈를 두 개 만들고 하나씩 맡아요. 예: `만든 것 채우기`, `포인트 색 바꾸기`
-3. 한 사람은 `app.js`의 `works`, 다른 사람은 `app.css`의 `--point-color`를 고쳐요.
+1. 짝 A의 저장소에서 해요. A는 `github-lesson`, B는 카드 2-4에서 받은 `pair-lesson` 폴더를 써요.
+2. 이슈를 두 개 만들고 하나씩 맡아요. 예: `만든 것 추가하기`, `포인트 색 바꾸기`
+3. 한 사람은 `app.js`의 `works`, 다른 사람은 `app.css`의 `--point-color`를 고쳐요. `works`는 한 줄을 복사해 이름과 주소를 바꿔요.
 
 ### 2. 각자 만들기
-브랜치 → 커밋 → push → PR까지 해요. PR 본문에 `Closes #번호`를 써요.
+먼저 `git switch main`과 `git pull`로 최신을 받고, 브랜치 → 커밋 → push → PR까지 해요. PR 본문에 `Closes #번호`를 써요.
 
 ### 3. 서로 리뷰하기
 **Files changed**에 의견을 하나 이상 남기고, 답을 들은 뒤 승인해요.

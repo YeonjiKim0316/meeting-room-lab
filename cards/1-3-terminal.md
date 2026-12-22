@@ -31,14 +31,17 @@ ls
 ```
 `/c/Users/내이름`처럼 나와요. `~`는 이 위치를 줄여 쓴 것이에요.
 
-### 3. 바탕화면으로 가서 폴더 만들기
+### 3. 수업 폴더 만들기
+4일 동안 모든 실습을 바탕화면의 `git-class` 폴더 안에서 해요.
 ```bash
 cd ~/Desktop
+mkdir git-class
+cd git-class
 mkdir terminal-practice
 cd terminal-practice
 pwd
 ```
-바탕화면에 새 폴더가 생겼는지 눈으로도 봐요.
+바탕화면에 `git-class` 폴더가 생겼는지 눈으로도 봐요.
 
 ### 4. 파일 만들고 읽기
 ```bash
@@ -57,7 +60,7 @@ cat hello.txt
 
 ### 6. VS Code로 열기
 ```bash
-cd ~/Desktop/terminal-practice
+cd ~/Desktop/git-class/terminal-practice
 code .
 ```
 
@@ -65,7 +68,7 @@ code .
 - `pwd`와 `cat hello.txt` 결과가 보이는 캡처를 채팅에 올려요.
 
 ## 막혔을 때
-- **`cd ~/Desktop`에서 `No such file or directory`**: 바탕화면이 OneDrive 안에 있을 수 있어요. `cd ~/OneDrive/Desktop`이나 `cd ~/OneDrive/"바탕 화면"`을 해 봐요. 되는 경로를 적어 두고 다음 카드에서도 써요.
+- **`cd ~/Desktop`에서 `No such file or directory`**: 바탕화면이 OneDrive 안에 있을 수 있어요. `cd ~/OneDrive/Desktop`이나 `cd ~/OneDrive/"바탕 화면"`을 해 봐요. 되는 경로를 적어 두고 다음 카드의 `~/Desktop` 자리에도 써요.
 - **폴더 이름에 빈칸이 있어요**: 따옴표로 감싸요. `cd "내 폴더"`
 - **붙여넣기가 안 돼요**: Git Bash는 마우스 오른쪽 클릭 → **Paste**나 `Shift+Insert`예요.
 - **`code`를 찾을 수 없대요**: 터미널을 닫았다가 다시 열어요. 안 되면 VS Code에서 **File → Open Folder**로 열어요.

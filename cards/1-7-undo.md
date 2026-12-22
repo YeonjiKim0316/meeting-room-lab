@@ -25,7 +25,7 @@ flowchart TD
 ## 따라 하기
 1. 메시지를 틀리게 커밋하고 고쳐요. 새 커밋 없이 맨 위 커밋의 메시지만 바뀌어요.
    ```bash
-   cd ~/Desktop/git-practice
+   cd ~/Desktop/git-class/git-practice
    echo "되돌리기 연습" > undo.md
    git add undo.md
    git commit -m "오타있는 메세지"
@@ -45,12 +45,13 @@ flowchart TD
    git restore hello.md
    git status
    ```
-4. add한 파일을 스테이징에서 빼요. 파일 내용은 그대로예요. 확인했으면 `git restore undo.md`로 정리해요.
+4. add한 파일을 스테이징에서 빼요. 파일 내용은 그대로예요. 마지막 줄로 정리까지 해요.
    ```bash
    echo "아직 안 담을래" >> undo.md
    git add undo.md
    git restore --staged undo.md
    git status
+   git restore undo.md
    ```
 5. 올린 뒤에 취소해요. `Revert "잘못된 커밋"`이라는 새 커밋이 생겨 기록은 남고 내용만 돌아가요.
    ```bash
