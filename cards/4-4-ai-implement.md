@@ -2,7 +2,7 @@
 > 4일차 4교시 · 예상 시간 30분
 
 ## 목표
-- AI에게 테스트를 통과할 만큼만 구현을 부탁해요.
+- AI에게 테스트를 통과할 만큼만 **구현**(실제로 움직이는 코드 쓰기)을 부탁해요.
 - 바뀐 줄을 모두 읽고, 설명할 수 있는 코드만 커밋해요.
 
 ## 시작 전 상태
@@ -21,16 +21,16 @@ flowchart LR
 ### 1. 구현 부탁하기
 Copilot Chat **Agent**에 보내요. 함수 이름은 내 것으로 바꿔요.
 ```text
-test/capacity.test.js가 통과하도록 src/reservation.js의 checkCapacity만 구현해 줘.
+test/short-intro.test.js가 통과하도록 app.js의 shortenIntro만 구현해 줘.
 - 테스트 파일은 고치지 마.
-- 막을 때 보여 줄 문장은 쉬운 한국어로 써 줘.
+- 처음 배우는 사람이 읽을 수 있게 짧고 쉽게 써 줘.
 - 명령을 실행하지 말고, 무엇을 바꿨는지 세 줄로 설명해 줘.
 ```
 
 ### 2. 바뀐 줄 읽기
 **Keep**을 누르기 전에 확인해요.
 - [ ] 내 함수 말고 다른 곳은 바뀌지 않았어요.
-- [ ] 비교 기호(`<`, `<=`)가 내가 정한 경계와 같아요.
+- [ ] 경계인 예(40자, 빈칸)가 내가 정한 대로 돼요.
 - [ ] 한 줄씩 내 말로 설명할 수 있어요.
 
 모르는 줄은 "이 줄이 왜 필요해?"라고 물어요.
@@ -40,13 +40,13 @@ test/capacity.test.js가 통과하도록 src/reservation.js의 checkCapacity만 
 npm test
 git diff
 ```
-화면에서도 막히는 예약을 하나 넣어 문장이 나오는지 봐요.
+`index.html`을 새로고침해 화면에서도 기능을 써 봐요.
 
 ### 4. 사람이 커밋하고 PR 열기
 ```bash
-git add src
-git commit -m "정원을 넘으면 예약 막기"
-git push -u origin feature/12-capacity
+git add app.js
+git commit -m "긴 소개를 40자로 줄이기"
+git push -u origin feature/12-short-intro
 ```
 PR 본문에 세 가지를 써요.
 ```text

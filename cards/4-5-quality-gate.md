@@ -2,8 +2,8 @@
 > 4일차 5교시 · 예상 시간 25분 · 조 활동
 
 ## 목표
-- 코드 검사(lint)를 추가해 실수를 자동으로 찾아요.
-- PR 템플릿과 CODEOWNERS로 확인할 것과 확인할 사람을 정해요.
+- 코드 검사(**lint**, 안 쓰는 변수 같은 실수를 찾는 검사)를 추가해 실수를 자동으로 찾아요.
+- PR 템플릿으로 확인할 것을, **CODEOWNERS**(파일마다 승인할 사람을 적은 목록)로 확인할 사람을 정해요.
 
 ## 시작 전 상태
 - `develop`에 `ci.yml`이 있고 `test`가 필수 검사예요(카드 3-6).
@@ -75,7 +75,7 @@ git switch develop
 git pull
 git switch -c feature/break-lint
 ```
-`src/app.js` 맨 아래에 `let unused = 1;`을 넣고 커밋, push, PR까지 해요. `test`는 초록인데 `lint`만 빨간색이에요. **Details**에서 이유를 읽고 PR을 닫아요.
+`app.js` 맨 아래에 `let unused = 1;`을 넣고 커밋, push, PR까지 해요. `test`는 초록인데 `lint`만 빨간색이에요. **Details**에서 이유를 읽고 PR을 닫아요.
 
 PR 본문에 템플릿이 채워졌는지도 봐요.
 
