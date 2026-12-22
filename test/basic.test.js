@@ -27,3 +27,7 @@ test("같은 회의실에서 시간이 겹치면 예약할 수 없다", () => {
 test("다른 회의실이면 시간이 겹쳐도 예약할 수 있다", () => {
   assert.equal(hasConflict([morning], { ...morning, room: "대회의실" }), false);
 });
+
+test("11시에 끝나는 예약과 11시에 시작하는 예약은 겹치지 않는다", () => {
+  assert.equal(isOverlapping(morning, { start: "11:00", end: "12:00" }), false);
+});

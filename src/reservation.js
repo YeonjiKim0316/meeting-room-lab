@@ -21,7 +21,7 @@ function isValidTime(reservation) {
 
 // 두 예약의 시간이 겹치면 true
 function isOverlapping(a, b) {
-  return toMinutes(a.start) <= toMinutes(b.end) && toMinutes(b.start) <= toMinutes(a.end);
+  return toMinutes(a.start) < toMinutes(b.end) && toMinutes(b.start) < toMinutes(a.end);
 }
 
 // 같은 회의실, 같은 날짜에 시간이 겹치는 예약이 있으면 true
