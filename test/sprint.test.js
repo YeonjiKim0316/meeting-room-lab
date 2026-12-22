@@ -13,7 +13,7 @@ const early = { room: "소회의실", date: "2027-01-11", start: "09:00", end: "
 const late = { room: "대회의실", date: "2027-01-11", start: "15:00", end: "16:30" };
 const nextDay = { room: "소회의실", date: "2027-01-12", start: "09:00", end: "09:30" };
 
-test("이슈 A: 날짜와 시작 시각이 빠른 순서로 정렬한다", { skip: "아직 안 만들었어요" }, () => {
+test("이슈 A: 날짜와 시작 시각이 빠른 순서로 정렬한다", () => {
   const original = [nextDay, late, early];
   assert.deepEqual(sortByStart(original), [early, late, nextDay]);
   assert.deepEqual(original, [nextDay, late, early], "원래 배열은 그대로여야 해요");

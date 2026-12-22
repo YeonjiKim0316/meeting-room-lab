@@ -38,7 +38,9 @@ function hasConflict(reservations, newReservation) {
 
 // 이슈 A: 날짜, 시작 시각이 빠른 순서로 정렬한 새 배열
 function sortByStart(reservations) {
-  return reservations;
+  return [...reservations].sort((a, b) =>
+    `${a.date} ${a.start}`.localeCompare(`${b.date} ${b.start}`)
+  );
 }
 
 // 이슈 B: 고른 회의실의 예약만. room이 ""이면 전체
