@@ -26,14 +26,14 @@ flowchart LR
 1. `github-lesson` 페이지의 초록색 **Code** → **HTTPS** 탭 주소를 복사해요.
 
    ![저장소의 초록 Code 버튼과 HTTPS 주소 복사](img/04-code-https.svg)
-2. `git-practice` 바깥(예: 바탕화면)에서 clone해요. 카드 1-2의 웹 커밋이 보여요.
+2. `git-practice` 바깥(`git-class` 폴더)에서 clone해요. 카드 1-2의 웹 커밋이 보여요.
    ```bash
-   cd ~/Desktop
+   cd ~/Desktop/git-class
    git clone https://github.com/내아이디/github-lesson.git
    cd github-lesson
    git log --oneline
    ```
-3. `README.md`에 한 줄을 더하고 커밋해 올려요. 처음 push하면 뜨는 로그인 창에서 **Sign in with your browser**로 승인해요.
+3. `README.md`의 `배운 것` 아래에 `- git clone과 push`를 한 줄 더하고 저장한 뒤, 커밋해 올려요. 처음 push하면 뜨는 로그인 창에서 **Sign in with your browser**로 승인해요.
    ```bash
    git add README.md
    git commit -m "README에 오늘 배운 것 추가"
@@ -60,7 +60,7 @@ flowchart LR
 8. **+ → New repository**에서 이름을 `git-practice`로, **README는 추가하지 않고** 만들어요.
 9. `git-practice` 폴더에서 연결하고 올려요. `-u`는 이 폴더의 main과 GitHub의 main을 짝으로 기억시켜서, 다음부터 `git push`만 쓰면 돼요.
    ```bash
-   cd ~/Desktop/git-practice
+   cd ~/Desktop/git-class/git-practice
    git remote add origin https://github.com/내아이디/git-practice.git
    git push -u origin main
    ```

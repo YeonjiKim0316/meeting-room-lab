@@ -16,7 +16,7 @@ flowchart LR
 ## 따라 하기
 
 ### 1. 저장소 만들기
-바탕화면에 `my-favorites` 폴더를 만들고 Git 저장소로 만들어요.
+`git-class` 폴더 안에 `my-favorites` 폴더를 만들고 Git 저장소로 만들어요.
 
 ### 2. 커밋 3개 쌓기
 1. `movies.md`에 좋아하는 영화 하나를 쓰고 커밋해요.
@@ -60,7 +60,7 @@ GitHub에 README 없이 빈 저장소 `my-favorites`를 만들고 연결해 push
 <details><summary>명령 전체 보기</summary>
 
 ```bash
-cd ~/Desktop
+cd ~/Desktop/git-class
 mkdir my-favorites
 cd my-favorites
 git init
