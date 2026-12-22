@@ -3,42 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>회의실 예약</title>
-  <link rel="stylesheet" href="style.css">
+  <title>조 포트폴리오</title>
+  <link rel="stylesheet" href="app.css">
 </head>
 <body>
   <header>
-    <h1>회의실 예약</h1>
-    <p>한빛상사 3층 회의실</p>
+    <button id="theme" type="button">밝게 / 어둡게</button>
+    <h1 id="team-name"></h1>
+    <p id="team-intro"></p>
   </header>
 
   <main>
-    <section aria-labelledby="form-title">
-      <h2 id="form-title">예약하기</h2>
-      <form id="reservation-form">
-        <label>회의 이름 <input name="title" required></label>
-        <label>회의실 <select name="room" id="room-select"></select></label>
-        <label>인원 <input name="people" type="number" min="1" value="2" required></label>
-        <label>날짜 <input name="date" type="date" required></label>
-        <label>시작 <input name="start" type="time" value="10:00" required></label>
-        <label>종료 <input name="end" type="time" value="11:00" required></label>
-        <button type="submit">예약</button>
-      </form>
-      <ul id="messages" role="alert"></ul>
-    </section>
-
-    <section aria-labelledby="list-title">
-      <h2 id="list-title">예약 목록</h2>
-      <label>회의실 골라 보기
-        <select id="room-filter"><option value="">전체</option></select>
-      </label>
-      <ul id="reservation-list"></ul>
+    <section aria-labelledby="members-title">
+      <h2 id="members-title">조원 소개</h2>
+      <div class="tools">
+        <label>이름으로 찾기 <input id="search" type="search"></label>
+        <label>관심 분야 <select id="field"><option value="">전체</option></select></label>
+      </div>
+      <ul id="members"></ul>
+      <p id="empty">보여 줄 조원이 없어요.</p>
     </section>
   </main>
 
-  <footer>버전 <span id="version">v1.0.1</span></footer>
+  <footer>
+    <p>버전 <span id="version">v1.0.1</span></p>
+    <p id="notice">이름으로 찾기와 관심 분야 고르기는 v1.1에서 움직여요.</p>
+  </footer>
 
-  <script src="src/reservation.js"></script>
-  <script src="src/app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

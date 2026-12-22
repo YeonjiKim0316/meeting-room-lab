@@ -16,21 +16,21 @@ flowchart LR
 ```
 
 ## 따라 하기
-1. **저장소 주인**: **Issues → New issue**로 `자기소개 페이지에 연락처 섹션 꾸미기` 이슈를 만들고, **Assignees**에 짝을 지정해요. 이슈 번호(예: `#3`)를 기억해요.
+1. **저장소 주인**: **Issues → New issue**로 `배운 것에 Pull Request 추가하기` 이슈를 만들고, **Assignees**에 짝을 지정해요. 이슈 번호(예: `#3`)를 기억해요.
 2. **짝**: 초대를 수락하고 저장소를 clone한 뒤 브랜치를 만들어요. 내 `github-lesson`과 이름이 겹치지 않게 `pair-lesson-2` 폴더로 받아요.
    ```bash
    cd ~/Desktop
    git clone https://github.com/저장소주인아이디/github-lesson.git pair-lesson-2
    cd pair-lesson-2
-   git switch -c feature/contact
+   git switch -c feature/learned-pr
    ```
-3. **짝**: `index.html`의 연락처 부분을 고치고 커밋해 올려요.
+3. **짝**: `app.js`의 `learned`에 `"Pull Request 보내기",` 한 줄을 넣고 커밋해 올려요.
    ```bash
-   git add index.html
-   git commit -m "연락처 섹션에 GitHub 링크 추가"
-   git push -u origin feature/contact
+   git add app.js
+   git commit -m "배운 것에 Pull Request 추가"
+   git push -u origin feature/learned-pr
    ```
-4. **짝**: **Compare & pull request**를 눌러요. base `main` ← compare `feature/contact`인지 확인하고, 제목 `연락처 섹션에 GitHub 링크 추가`, 본문 첫 줄에 `Closes #3`을 써서 **Create pull request**를 눌러요. 머지되면 이슈가 자동으로 닫혀요.
+4. **짝**: **Compare & pull request**를 눌러요. base `main` ← compare `feature/learned-pr`인지 확인하고, 제목 `배운 것에 Pull Request 추가`, 본문 첫 줄에 `Closes #3`을 써서 **Create pull request**를 눌러요. 머지되면 이슈가 자동으로 닫혀요.
 
    ![PR 만들기 화면: base와 compare, 제목, 본문의 Closes, 만들기 버튼](img/10-open-pr.svg)
 5. **저장소 주인**: **Files changed**에서 바뀐 줄을 보고, 줄 번호 옆 **+**로 한 줄 의견을 남겨요.
@@ -44,9 +44,9 @@ flowchart LR
 ## 좋은 메시지 쓰는 법
 | 아쉬운 예 | 좋은 예 |
 |---|---|
-| `수정` | `연락처 섹션에 GitHub 링크 추가` |
+| `수정` | `배운 것에 Pull Request 추가` |
 | `asdf` | `README 오탈자 수정` |
-| `index.html 바꿈` | `좋아하는 것 목록에 항목 2개 추가` |
+| `app.js 바꿈` | `좋아하는 것 목록에 항목 2개 추가` |
 
 한 줄로 무엇을 했는지 쓰고, 한 커밋·한 PR에는 한 가지 일만 담아요.
 
