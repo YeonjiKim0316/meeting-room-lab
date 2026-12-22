@@ -78,6 +78,7 @@ git push -u origin practice/actions-내아이디
 - 빨간 X와 초록 체크가 하나씩 보이는 **Actions** 화면을 채팅에 올려요.
 
 ## 막혔을 때
-- **실행이 안 생겨요**: 폴더가 `.github/workflows`인지, 브랜치 이름이 `practice/`로 시작하는지 봐요.
+- **실행이 하나도 안 생겨요**: 조장이 **Actions → 준비 확인 → Run workflow**를 눌러 초록을 본 뒤, 파일을 조금 고쳐 다시 push해요.
+- **내 실행만 안 생겨요**: 폴더가 `.github/workflows`인지, 브랜치 이름이 `practice/`로 시작하는지 봐요.
 - **`Invalid workflow file`**: 들여쓰기 문제예요. 위 예시와 줄 시작 위치를 비교해요.
 - **오래 노란색이에요**: 러너를 기다리는 중이에요. 조금 기다려요.
