@@ -1,6 +1,6 @@
 # 실습 카드
 
-4일 동안 쓰는 카드예요. 번호는 **일차-교시**예요. 수업 전에 [카드 0](0-signup-profile.md)을 먼저 해요.
+4일 동안 쓰는 카드예요. 1~2일차에는 내 자기소개를 포트폴리오 사이트로 만들고, 3~4일차에는 조 포트폴리오를 함께 만들어요. 번호는 **일차-교시**예요. 수업 전에 [카드 0](0-signup-profile.md)을 먼저 해요.
 
 ## 1일차: Git 이해와 실습
 
@@ -18,7 +18,7 @@
 
 | 카드 | 하는 일 |
 |---|---|
-| [2-1](2-1-pages.md) | GitHub Pages로 내 페이지 공개하기 |
+| [2-1](2-1-pages.md) | README를 포트폴리오 사이트로 만들기 |
 | [2-2](2-2-issue-til.md) | 이슈로 TIL 남기기 |
 | [2-3](2-3-branch-merge.md) | 기능 브랜치와 merge |
 | [2-4](2-4-conflict.md) | 충돌 해결 |
@@ -31,13 +31,13 @@
 
 | 카드 | 하는 일 |
 |---|---|
-| [3-1](3-1-team-repo.md) | 조 저장소 준비하기 |
+| [3-1](3-1-team-repo.md) | Organization 만들고 조 저장소 준비하기 |
 | [3-2](3-2-branch-strategy.md) | 브랜치 전략 고르기 |
 | [3-3](3-3-git-flow.md) | Git flow 시작하기 |
 | [3-4](3-4-projects.md) | GitHub Projects로 일 나누기 |
-| [3-5](3-5-first-workflow.md) | 첫 GitHub Actions |
+| [3-5](3-5-first-workflow.md) | 내 포트폴리오에 GitHub Actions 붙이기 |
 | [3-6](3-6-test-ci.md) | PR마다 테스트 자동으로 돌리기 |
-| [3-7](3-7-sprint.md) | 협업 스프린트 |
+| [3-7](3-7-sprint.md) | 협업 스프린트: 조원 소개 채우기 |
 | [3-8](3-8-release.md) | v1.0 릴리스와 자동 배포 |
 
 ## 4일차: AI Native 개발과 품질 자동화

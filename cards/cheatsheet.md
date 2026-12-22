@@ -76,7 +76,9 @@ flowchart TD
 | PR 승인 | **Files changed → Review changes → Approve** |
 | 남의 저장소에 기여 | **Fork** → 내 Fork에서 작업 → 원본으로 PR |
 | 브랜치 보호 규칙 | **Settings → Rules → Rulesets** |
-| 조직 만들기 | 내 사진 → **Your organizations → New organization** |
+| 조직 만들기 | 내 사진 → **Organizations → New organization** |
+| 조직에서 내 역할 보기 | 조직 → **People** |
+| 조직 첫 화면 꾸미기 | 조직의 `.github` 저장소 → `profile/README.md` |
 | 보드 만들기 | 조직 → **Projects → New project → Board** |
 | 자동 검사 결과 | 저장소 → **Actions** |
 | 기본 브랜치 바꾸기 | **Settings → General → Default branch** |

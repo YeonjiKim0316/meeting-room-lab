@@ -41,9 +41,9 @@ gitGraph
    git branch
    git switch -c feature/hobby
    ```
-2. `index.html`의 "좋아하는 것"에 항목을 하나 더 넣고 커밋해요.
+2. `app.js`의 `likes`에 한 줄을 더 넣고 커밋해요.
    ```bash
-   git add index.html
+   git add app.js
    git commit -m "좋아하는 것에 항목 추가"
    ```
 3. main으로 돌아가 파일을 열어 봐요. 방금 넣은 항목이 없어요.
