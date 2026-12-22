@@ -51,7 +51,7 @@ function filterByRoom(reservations, room) {
 
 // 이슈 C: 회의 길이(분). 10:00~11:30이면 90
 function getDurationMinutes(reservation) {
-  return 0;
+  return toMinutes(reservation.end) - toMinutes(reservation.start);
 }
 
 // 이슈 D: "소회의실 (4명)"처럼 정원을 붙인 이름

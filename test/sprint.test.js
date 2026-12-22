@@ -24,7 +24,7 @@ test("이슈 B: 고른 회의실의 예약만 남긴다", () => {
   assert.deepEqual(filterByRoom([early, late], ""), [early, late]);
 });
 
-test("이슈 C: 회의 길이를 분으로 계산한다", { skip: "아직 안 만들었어요" }, () => {
+test("이슈 C: 회의 길이를 분으로 계산한다", () => {
   assert.equal(getDurationMinutes(early), 60);
   assert.equal(getDurationMinutes(late), 90);
 });
