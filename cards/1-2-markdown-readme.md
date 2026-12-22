@@ -89,7 +89,7 @@ git --version
 8. `https://github.com/내아이디` 에 README가 보이는지 확인해요.
 
 ### B. 템플릿으로 연습용 저장소 만들기
-1. 강사가 알려 준 `https://github.com/<강사아이디>/github-lesson-template` 에서 **Use this template** → **Create a new repository** 를 골라요.
+1. 강사가 알려 준 `https://github.com/<강사아이디>/git-lesson-start` 에서 **Use this template** → **Create a new repository** 를 골라요.
 
    ![강사 템플릿 저장소의 Use this template 버튼](img/01-use-template.svg)
 2. **Owner** 는 내 아이디, **Repository name** 은 `github-lesson`, **Public** 으로 **Create repository** 를 눌러요. Pages와 보호 규칙은 공개 저장소에서만 돼서 Private 이면 안 돼요.

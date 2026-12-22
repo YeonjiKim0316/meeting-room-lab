@@ -41,7 +41,14 @@ npm test
 
 ## 늦었을 때 따라잡기
 
-단계별 완성본이 `done/` 브랜치에 있어요. 먼저 내 작업을 커밋하고, 새 브랜치에서 가져와요.
+**나만 늦었으면** 조원이 이미 합쳐 둔 것을 받으면 돼요.
+
+```bash
+git switch develop
+git pull
+```
+
+**조 전체가 늦었으면** 한 사람이 `done/` 브랜치의 완성본을 가져와 PR로 합쳐요. 카드 3-3까지는 직접 해서 `develop`이 있어야 해요.
 
 | 브랜치 | 여기까지 끝난 상태 |
 |---|---|
@@ -52,12 +59,22 @@ npm test
 | `done/4-6-quality` | 4일차 6교시: 품질 자동화 |
 | `done/4-7-v1.1` | 4일차 7교시: v1.1 |
 
+먼저 하던 작업을 커밋하고, 필요한 브랜치 이름으로 바꿔서 해요.
+
 ```bash
+git switch develop
+git pull
 git switch -c catch-up
 git fetch origin
 git checkout origin/done/3-6-ci -- .
 git commit -m "3일차 6교시 상태로 맞추기"
+git push -u origin catch-up
 ```
+
+1. `done/4-6-quality`나 `done/4-7-v1.1`이면 올리기 전에 `.github/CODEOWNERS`의 `@조원1 @조원2`를 조원 아이디로 바꿔 커밋해요.
+2. PR(base `develop`)을 열고, 다른 조원이 승인하면 머지해요.
+3. `done/3-8-v1.0`부터는 같은 브랜치로 PR(base `main`)도 열어 머지해요.
+4. 모두 `git switch develop`, `git pull`로 받아요. `catch-up` 브랜치는 지워요.
 
 `done/` 브랜치가 없으면 원본에서 가져와요.
 
