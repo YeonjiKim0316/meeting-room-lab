@@ -92,6 +92,13 @@ function checkTitle(reservation) {
   return length >= 2 && length <= 20 ? "" : "회의 이름은 2~20자로 써 주세요.";
 }
 
+// 회의 이름에 검색어가 들어간 예약만. 검색어가 비면 전체
+function searchByTitle(reservations, keyword) {
+  const word = keyword.trim();
+  if (word === "") return reservations;
+  return reservations.filter((item) => item.title.includes(word));
+}
+
 // 모든 규칙을 검사해 문제 문장을 모아요. 빈 배열이면 예약할 수 있어요.
 function validateReservation(reservations, newReservation) {
   if (!isValidTime(newReservation)) {
@@ -125,6 +132,7 @@ if (typeof module !== "undefined") {
     checkMaxDuration,
     checkCapacity,
     checkTitle,
+    searchByTitle,
     validateReservation,
   };
 }

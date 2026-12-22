@@ -7,6 +7,7 @@ const messageList = document.querySelector("#messages");
 const reservationList = document.querySelector("#reservation-list");
 const roomSelect = document.querySelector("#room-select");
 const roomFilter = document.querySelector("#room-filter");
+const titleSearch = document.querySelector("#title-search");
 
 // 예약은 이 브라우저에만 저장돼요.
 let reservations = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
@@ -48,7 +49,8 @@ function createRow(reservation) {
 }
 
 function render() {
-  const visible = sortByStart(filterByRoom(reservations, roomFilter.value));
+  const inRoom = filterByRoom(reservations, roomFilter.value);
+  const visible = sortByStart(searchByTitle(inRoom, titleSearch.value));
   reservationList.replaceChildren(...visible.map(createRow));
 }
 
@@ -70,5 +72,6 @@ form.addEventListener("submit", (event) => {
 });
 
 roomFilter.addEventListener("change", render);
+titleSearch.addEventListener("input", render);
 
 render();
