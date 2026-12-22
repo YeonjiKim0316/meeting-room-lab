@@ -19,7 +19,7 @@ test("이슈 A: 날짜와 시작 시각이 빠른 순서로 정렬한다", () =>
   assert.deepEqual(original, [nextDay, late, early], "원래 배열은 그대로여야 해요");
 });
 
-test("이슈 B: 고른 회의실의 예약만 남긴다", { skip: "아직 안 만들었어요" }, () => {
+test("이슈 B: 고른 회의실의 예약만 남긴다", () => {
   assert.deepEqual(filterByRoom([early, late, nextDay], "소회의실"), [early, nextDay]);
   assert.deepEqual(filterByRoom([early, late], ""), [early, late]);
 });

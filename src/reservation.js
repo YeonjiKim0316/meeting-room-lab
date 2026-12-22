@@ -45,7 +45,8 @@ function sortByStart(reservations) {
 
 // 이슈 B: 고른 회의실의 예약만. room이 ""이면 전체
 function filterByRoom(reservations, room) {
-  return reservations;
+  if (room === "") return reservations;
+  return reservations.filter((item) => item.room === room);
 }
 
 // 이슈 C: 회의 길이(분). 10:00~11:30이면 90
