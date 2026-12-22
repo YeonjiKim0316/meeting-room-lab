@@ -8,6 +8,8 @@ const ROOMS = [
   { name: "대회의실", capacity: 20 },
 ];
 
+const OPEN_TIME = "09:00";
+const CLOSE_TIME = "18:00";
 // "10:30" -> 630 (0시부터 센 분)
 function toMinutes(time) {
   const [hour, minute] = time.split(":").map(Number);
@@ -64,7 +66,10 @@ function formatRoomLabel(room) {
 
 // 이슈 E: 업무 시간
 function checkBusinessHours(reservation) {
-  return "";
+  const isOpen =
+    toMinutes(reservation.start) >= toMinutes(OPEN_TIME) &&
+    toMinutes(reservation.end) <= toMinutes(CLOSE_TIME);
+  return isOpen ? "" : `${OPEN_TIME}~${CLOSE_TIME} 사이에만 예약할 수 있어요.`;
 }
 
 // 이슈 F: 최대 예약 시간
