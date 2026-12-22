@@ -19,7 +19,7 @@ flowchart LR
 1. **저장소 주인**: **Issues → New issue**로 `배운 것에 Pull Request 추가하기` 이슈를 만들고, **Assignees**에 짝을 지정해요. 이슈 번호(예: `#3`)를 기억해요.
 2. **짝**: 초대를 수락하고 저장소를 clone한 뒤 브랜치를 만들어요. 내 `github-lesson`과 이름이 겹치지 않게 `pair-lesson-2` 폴더로 받아요.
    ```bash
-   cd ~/Desktop
+   cd ~/Desktop/git-class
    git clone https://github.com/저장소주인아이디/github-lesson.git pair-lesson-2
    cd pair-lesson-2
    git switch -c feature/learned-pr

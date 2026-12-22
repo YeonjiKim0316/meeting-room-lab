@@ -41,8 +41,10 @@ git add .
 git commit -m "코드 검사(lint) 추가"
 git push -u origin feature/lint
 ```
+PR(base `develop`)을 열고 `test`와 `lint`가 초록이면 다른 조원이 승인하고 머지해요.
 
 ### 2. 템플릿: PR 템플릿과 CODEOWNERS 옮기기
+1번 PR이 **머지된 뒤에** 시작해요. 그래야 이 PR에도 `lint`가 돌아요.
 ```bash
 git switch develop
 git pull
@@ -60,8 +62,8 @@ git commit -m "PR 템플릿과 CODEOWNERS 추가"
 git push -u origin feature/pr-template
 ```
 
-### 3. 모두: PR 두 개 머지하기
-`test`와 `lint`가 초록인지 보고 승인, 머지해요.
+### 3. 모두: 템플릿 PR 머지하기
+PR을 열고 `test`와 `lint`가 초록인지 보고 승인, 머지해요.
 
 ### 4. 규칙: 문 더 세우기
 **Settings → Rules → Rulesets → main, develop 보호**에서 추가로 체크하고 저장해요.

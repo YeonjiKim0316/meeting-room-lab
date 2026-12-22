@@ -8,6 +8,7 @@
 ## 시작 전 상태
 - 2일차에 만든 내 포트폴리오 `github-lesson`이 공개돼 있어요.
 - 이번 카드는 조 저장소가 아니라 **내 저장소**에서 해요.
+- 포트폴리오를 못 끝냈으면 맨 아래 **1차를 못 끝냈을 때**부터 해요.
 
 ## 워크플로 구조
 **이벤트**가 생기면 **러너**(GitHub이 빌려주는 컴퓨터)가 **잡**을 하나씩 하고, 잡은 여러 **스텝**으로 되어 있어요.
@@ -22,7 +23,7 @@ flowchart LR
 
 ### 1. 내 컴퓨터에서 먼저 검사하기
 ```bash
-cd ~/Desktop/github-lesson
+cd ~/Desktop/git-class/github-lesson
 git switch main
 git pull
 npm test
@@ -117,5 +118,22 @@ git push
 - **실행이 하나도 안 생겨요**: 폴더가 `.github/workflows`인지, `main`에 push했는지 봐요.
 - **`Invalid workflow file`**: 들여쓰기 문제예요. 위 예시와 줄 시작 위치를 비교해요.
 - **`deploy`만 실패해요**: 2번의 Source를 바꾸고 실패한 실행에서 **Re-run jobs**를 눌러요.
-- **`npm test`에서 `Missing script`가 나와요**: `github-lesson` 폴더가 맞는지 `pwd`로 봐요.
+- **`npm test`에서 `Could not read package.json`이 나와요**: 다른 폴더에 있어요. `cd ~/Desktop/git-class/github-lesson`을 먼저 쳐요.
 - **오래 노란색이에요**: 러너를 기다리는 중이에요. 조금 기다려요.
+
+## 1차를 못 끝냈을 때
+`github-lesson` 저장소가 없으면 카드 1-2의 B로 만들고 clone해요. 그다음 2일차까지의 완성본을 가져와요.
+```bash
+cd ~/Desktop/git-class/github-lesson
+git switch main
+git pull
+git fetch https://github.com/<강사아이디>/git-lesson-start.git done/2-8
+git checkout FETCH_HEAD -- .
+```
+`app.js`의 가상 소개를 내 내용으로, `octocat`을 내 아이디로 바꾸고 올려요.
+```bash
+git add .
+git commit -m "2일차 상태로 맞추기"
+git push
+```
+Pages는 위의 2번에서 바로 **GitHub Actions**로 골라요.
