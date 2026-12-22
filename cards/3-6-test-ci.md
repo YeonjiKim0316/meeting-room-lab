@@ -21,7 +21,7 @@ flowchart LR
 
 ### 1. 작성: CI 만들기
 ```bash
-cd ~/Desktop/team-portfolio
+cd ~/Desktop/git-class/team-portfolio
 git switch develop
 git pull
 git switch -c feature/ci
@@ -59,7 +59,7 @@ PR(base `develop`)을 열고 **CI / test**가 초록이 되면 다른 조원이 
 
 ### 3. 실험: 테스트를 깨는 PR 열기
 ```bash
-cd ~/Desktop/team-portfolio
+cd ~/Desktop/git-class/team-portfolio
 git switch develop
 git pull
 git switch -c feature/break-test
@@ -81,7 +81,7 @@ PR 아래에 빨간 X가 뜨고 머지 버튼이 잠겨요. **Details**에서 �
 
 ### 6. 모두: 최신으로 받기
 ```bash
-cd ~/Desktop/team-portfolio
+cd ~/Desktop/git-class/team-portfolio
 git switch develop
 git pull
 ```

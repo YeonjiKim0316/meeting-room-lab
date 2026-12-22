@@ -19,11 +19,11 @@ flowchart LR
 
 ### 1. 시작하기
 1. 보드에서 내 카드를 **In Progress**로 옮겨요.
-2. 브랜치를 만들어요. 숫자는 내 이슈 번호예요.
+2. 브랜치를 만들어요. `내아이디`를 내 것으로 바꿔야 조원과 이름이 겹치지 않아요.
    ```bash
    git switch develop
    git pull
-   git switch -c feature/3-member
+   git switch -c feature/내아이디-intro
    ```
 
 ### 2. 테스트 켜기
@@ -54,7 +54,7 @@ npm test
 ```bash
 git add app.js test
 git commit -m "조원 1 소개 채우기"
-git push -u origin feature/3-member
+git push -u origin feature/내아이디-intro
 ```
 PR 본문 첫 줄에 `Closes #내이슈번호`를 써요. base는 `develop`이에요.
 

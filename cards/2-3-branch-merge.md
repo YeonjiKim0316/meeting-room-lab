@@ -28,14 +28,14 @@ gitGraph
   branch feature/hobby
   commit id: "항목 추가"
   checkout main
-  commit id: "README 메모"
+  commit id: "README 한 줄"
   merge feature/hobby
 ```
 
 ## 따라 하기
 1. 새 브랜치를 만들어 옮겨 가요.
    ```bash
-   cd ~/Desktop/github-lesson
+   cd ~/Desktop/git-class/github-lesson
    git switch main
    git pull
    git branch
@@ -50,11 +50,10 @@ gitGraph
    ```bash
    git switch main
    ```
-4. main에서는 다른 파일을 고쳐 커밋해요.
+4. main에서는 다른 파일을 고쳐요. `README.md`의 `배운 것` 아래에 `- 브랜치 나누기`를 한 줄 더하고 저장한 뒤 커밋해요.
    ```bash
-   echo "- 2일차 시작!" >> README.md
    git add README.md
-   git commit -m "README에 2일차 메모"
+   git commit -m "README에 브랜치 나누기 추가"
    ```
 5. 갈라진 모습을 그래프로 봐요.
    ```bash
