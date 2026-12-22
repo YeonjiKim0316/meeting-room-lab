@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: ko-KR
+tone_instructions: "초급 수강생에게 친절하고 쉬운 말로, 이유와 고치는 방법을 함께 설명해 주세요."
+reviews:
+  profile: chill
+  auto_review:
+    enabled: true
+    drafts: false
+    ignore_title_keywords:
+      - "WIP"
+  path_instructions:
+    - path: "**/*.md"
+      instructions: "오탈자, 깨진 링크, 초보자가 이해하기 어려운 설명을 짚어 주세요."
+    - path: "**/*.html"
+      instructions: "접근성(alt, label), 시맨틱 태그 사용을 초급자 눈높이로 알려 주세요."
+    - path: "src/**/*.js"
+      instructions: "경계값(딱 맞는 시각, 정원과 같은 인원)이 맞는지, 테스트가 있는지 확인해 주세요."
