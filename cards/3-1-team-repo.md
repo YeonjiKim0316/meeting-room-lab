@@ -3,6 +3,7 @@
 
 ## 목표
 - 조 이름의 Organization(조직)에 이틀 동안 키울 저장소를 만들어요.
+- 1차에서 배운 브랜치와 머지를 다시 손에 익혀요.
 - 조원 모두 저장소를 받아 페이지를 열고 테스트를 돌려요.
 
 ## 시작 전 상태
@@ -28,7 +29,37 @@ flowchart LR
 4. 조직 **Settings → Member privileges → Base permissions**를 **Write**로 바꿔요.
 
 ### 2. 조원: 초대 수락하기
-메일이나 GitHub 알림에서 **Join**을 눌러요.
+메일이나 GitHub 알림에서 **Join**을 눌러요. 그다음 조장이 3번과 4번을 하는 동안 아래 복습을 해요.
+
+#### 복습: 브랜치부터 머지까지 (10분)
+Git Bash를 열고, 먼저 기억나는 대로 쳐 봐요. 막히면 아래 명령을 펼쳐요.
+1. 바탕화면에 `warm-up` 폴더를 만들고 Git을 시작해요.
+2. `menu.md`에 `점심: 김밥`을 써서 커밋해요.
+3. `feature/drink` 브랜치를 만들고, `음료: 커피` 한 줄을 더해 커밋해요.
+4. `main`으로 돌아와 머지하고 기록을 봐요.
+
+<details>
+<summary>명령 보기</summary>
+
+```bash
+cd ~/Desktop
+mkdir warm-up
+cd warm-up
+git init
+echo "점심: 김밥" > menu.md
+git add menu.md
+git commit -m "점심 메뉴 추가"
+git switch -c feature/drink
+echo "음료: 커피" >> menu.md
+git commit -am "음료 추가"
+git switch main
+git merge feature/drink
+git log --oneline
+```
+
+</details>
+
+커밋 두 개가 보이고 `menu.md`에 두 줄이 있으면 성공이에요. 조장은 저장소를 만든 뒤 시간이 남으면 해요.
 
 ### 3. 조장: 저장소 만들기
 1. 강사가 준 템플릿 주소에서 **Use this template → Create a new repository**를 눌러요.
