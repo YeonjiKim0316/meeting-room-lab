@@ -7,6 +7,10 @@ flowchart LR
   I["이슈"] --> F["feature 브랜치"] --> P["PR + 자동 검사"] --> D["develop"] --> R["release"] --> M["main · 공개"]
 ```
 
+## 실습 카드
+
+카드는 [cards 폴더](cards/README.md)에 있어요. 3일차는 [카드 3-1](cards/3-1-team-repo.md)부터 시작해요. 명령이 헷갈리면 [한 장 요약표](cards/cheatsheet.md)를 봐요.
+
 ## 시작하기
 
 1. **Use this template → Create a new repository**를 누르고 **Include all branches**를 체크해요.
@@ -32,6 +36,7 @@ npm test
 | `src/app.js` | 화면과 함수를 이어 줘요 |
 | `test/` | 자동 검사 |
 | `docs/issues.md` | 만들 기능 목록 |
+| `cards/` | 실습 카드 |
 | `starter/` | 수업 중에 제자리로 옮길 설정 파일 |
 
 ## 늦었을 때 따라잡기
