@@ -27,11 +27,14 @@ flowchart LR
 
 경계인 예가 제일 중요해요. AI가 마음대로 정하지 않게 사람이 정해요.
 
+이슈 E와 F는 **빈칸이면 모두 보여 줌**을 예시표에 한 줄 더 넣어요. 페이지를 열면 빈칸에서 시작하기 때문이에요.
+
 ### 2. 브랜치 만들기
+`내아이디`와 기능 이름을 내 것으로 바꿔요.
 ```bash
 git switch develop
 git pull
-git switch -c feature/12-short-intro
+git switch -c feature/내아이디-short-intro
 ```
 
 ### 3. AI에게 테스트만 부탁하기

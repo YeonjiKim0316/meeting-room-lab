@@ -30,7 +30,7 @@ test/short-intro.test.js가 통과하도록 app.js의 shortenIntro만 구현해 
 ### 2. 바뀐 줄 읽기
 **Keep**을 누르기 전에 확인해요.
 - [ ] 내 함수 말고 다른 곳은 바뀌지 않았어요.
-- [ ] 경계인 예(40자, 빈칸)가 내가 정한 대로 돼요.
+- [ ] 경계인 예가 내가 정한 대로 돼요.
 - [ ] 한 줄씩 내 말로 설명할 수 있어요.
 
 모르는 줄은 "이 줄이 왜 필요해?"라고 물어요.
@@ -40,17 +40,18 @@ test/short-intro.test.js가 통과하도록 app.js의 shortenIntro만 구현해 
 npm test
 git diff
 ```
-`index.html`을 새로고침해 화면에서도 기능을 써 봐요.
+`index.html`을 새로고침해 화면에서도 기능을 써 봐요. 처음 열었을 때 조원이 모두 보이는지도 확인해요.
+- 이슈 H는 `app.js`에서 내 `intro`를 40자보다 길게 늘려야 달라진 것이 보여요.
 
 ### 4. 사람이 커밋하고 PR 열기
 ```bash
 git add app.js
 git commit -m "긴 소개를 40자로 줄이기"
-git push -u origin feature/12-short-intro
+git push -u origin feature/내아이디-short-intro
 ```
 PR 본문에 세 가지를 써요.
 ```text
-Closes #12
+Closes #내이슈번호
 - AI에게 부탁한 것:
 - 내가 확인하거나 고친 것:
 ```
@@ -62,6 +63,7 @@ Closes #12
 - 질문과 답이 달린 PR 주소를 채팅에 올려요.
 
 ## 막혔을 때
+- **조원이 모두 사라졌어요**: 빈칸일 때 빈 목록을 돌려주고 있어요. 예시표와 테스트에 "빈칸이면 모두"를 넣고 다시 부탁해요.
 - **AI가 테스트를 고쳤어요**: `git restore test`로 되돌리고 "테스트는 고치지 마"를 다시 말해요.
 - **여러 번 부탁해도 실패해요**: 두 번 안 되면 멈춰요. 실패한 테스트 하나만 읽고 직접 고쳐요.
 - **PR에 충돌이 있대요**: `git pull origin develop` 후 두 사람의 함수를 모두 남기고 push해요.

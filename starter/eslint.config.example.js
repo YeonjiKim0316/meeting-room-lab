@@ -4,7 +4,7 @@ module.exports = [
     files: ["**/*.js"],
     languageOptions: {
       sourceType: "commonjs",
-      globals: { document: "readonly" },
+      globals: { document: "readonly", window: "readonly" },
     },
     rules: {
       "no-undef": "error",
