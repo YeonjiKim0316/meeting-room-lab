@@ -20,9 +20,9 @@ flowchart LR
 커밋 하나에는 한 가지 일만 담아요.
 
 ## 따라 하기
-1. 바탕화면에 연습 폴더를 만들고 들어가요. 오늘부터 Windows는 **Git Bash**(VS Code 터미널은 **+** 옆 화살표 → **Git Bash**), macOS는 **터미널**을 써요.
+1. 수업 폴더 안에 연습 폴더를 만들고 들어가요. 오늘부터 Windows는 **Git Bash**(VS Code 터미널은 **+** 옆 화살표 → **Git Bash**), macOS는 **터미널**을 써요.
    ```bash
-   cd ~/Desktop
+   cd ~/Desktop/git-class
    mkdir git-practice
    cd git-practice
    git init
@@ -64,8 +64,8 @@ flowchart LR
 - `git log --oneline` 결과 3줄을 채팅에 올려요.
 
 ## 막혔을 때
-- **`fatal: not a git repository`**: `git init`한 폴더 밖이에요. `cd ~/Desktop/git-practice` 해요.
-- **`cd ~/Desktop`에서 `No such file or directory`**: 바탕화면이 OneDrive 안에 있을 수 있어요. `cd ~/OneDrive/Desktop`이나 `cd ~/OneDrive/"바탕 화면"`을 해 봐요. 되는 경로를 적어 두고, 다음 카드의 `~/Desktop` 자리에도 그 경로를 써요.
+- **`fatal: not a git repository`**: `git init`한 폴더 밖이에요. `cd ~/Desktop/git-class/git-practice` 해요.
+- **`cd`에서 `No such file or directory`**: `git-class` 폴더가 없으면 카드 1-3의 3번부터 해요. 바탕화면이 OneDrive 안에 있을 수 있어요. `cd ~/OneDrive/Desktop`이나 `cd ~/OneDrive/"바탕 화면"`을 해 봐요. 되는 경로를 적어 두고, 다음 카드의 `~/Desktop` 자리에도 그 경로를 써요.
 - **`Author identity unknown`**: 카드 0의 `user.name`, `user.email`을 다시 설정해요.
 - **`git log` 화면에서 못 나가요**: `q`를 눌러요.
 - **`nothing added to commit`**: `git add`를 빼먹었어요.

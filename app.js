@@ -63,7 +63,7 @@ function searchByName(list, word) {
 // 이슈 F: 고른 관심 분야의 조원만
 function filterByField(list, field) {
   if (field === "") return list;
-  return list.filter((member) => member.field === field);
+  return list.filter((member) => member.field.trim() === field);
 }
 
 // 이슈 G: 이름을 가나다순으로

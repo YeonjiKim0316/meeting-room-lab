@@ -61,7 +61,7 @@ flowchart TB
 
 ### 5. 다른 조원: 브랜치부터 머지까지 복습하기
 Git Bash를 열고, 먼저 기억나는 대로 쳐 봐요. 막히면 명령을 펼쳐요. 조장과 조원 1은 시간이 남으면 해요.
-1. 바탕화면에 `warm-up` 폴더를 만들고 Git을 시작해요.
+1. `git-class` 폴더 안에 `warm-up` 폴더를 만들고 Git을 시작해요.
 2. `menu.md`에 `점심: 김밥`을 써서 커밋해요.
 3. `feature/drink` 브랜치를 만들고, `음료: 커피` 한 줄을 더해 커밋해요.
 4. `main`으로 돌아와 머지하고 기록을 봐요. 커밋 두 개가 보이면 성공이에요.
@@ -70,7 +70,7 @@ Git Bash를 열고, 먼저 기억나는 대로 쳐 봐요. 막히면 명령을 �
 <summary>명령 보기</summary>
 
 ```bash
-cd ~/Desktop
+cd ~/Desktop/git-class
 mkdir warm-up
 cd warm-up
 git init
@@ -89,7 +89,7 @@ git log --oneline
 
 ### 6. 모두: 받아서 열어 보기
 ```bash
-cd ~/Desktop
+cd ~/Desktop/git-class
 git clone https://github.com/조직이름/team-portfolio.git
 cd team-portfolio
 npm test

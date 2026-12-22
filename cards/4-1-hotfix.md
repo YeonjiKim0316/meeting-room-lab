@@ -26,7 +26,7 @@ flowchart LR
 ### 2. 모두: 테스트로 먼저 잡기
 브랜치는 `develop`이 아니라 **`main`에서** 만들어요.
 ```bash
-cd ~/Desktop/team-portfolio
+cd ~/Desktop/git-class/team-portfolio
 git switch main
 git pull
 git switch -c hotfix/1.0.1

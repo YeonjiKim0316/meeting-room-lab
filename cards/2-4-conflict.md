@@ -29,7 +29,7 @@ sequenceDiagram
    ![저장소 설정의 Collaborators에서 Add people](img/09-collaborators.svg)
 2. **B**: 초대를 수락(**Accept invitation**)하고 A의 저장소를 clone해요.
    ```bash
-   cd ~/Desktop
+   cd ~/Desktop/git-class
    git clone https://github.com/A아이디/github-lesson.git pair-lesson
    cd pair-lesson
    ```
