@@ -10,6 +10,7 @@ const ROOMS = [
 
 const OPEN_TIME = "09:00";
 const CLOSE_TIME = "18:00";
+const MAX_MINUTES = 120;
 // "10:30" -> 630 (0시부터 센 분)
 function toMinutes(time) {
   const [hour, minute] = time.split(":").map(Number);
@@ -74,7 +75,8 @@ function checkBusinessHours(reservation) {
 
 // 이슈 F: 최대 예약 시간
 function checkMaxDuration(reservation) {
-  return "";
+  if (getDurationMinutes(reservation) <= MAX_MINUTES) return "";
+  return `한 번에 ${MAX_MINUTES}분까지만 예약할 수 있어요.`;
 }
 
 // 이슈 G: 회의실 정원
