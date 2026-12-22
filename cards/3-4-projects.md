@@ -22,11 +22,11 @@ flowchart LR
 3. 저장소의 **Projects** 탭 → **Link a project**에서 방금 만든 보드를 연결해요.
 
 ### 2. 모두: 이슈 만들기
-저장소의 `docs/issues.md`에서 3일차 이슈 A~D를 하나씩 맡아요. 각자 자기 것을 만들어요.
+저장소의 `docs/issues.md`에서 3일차 이슈 A~D를 하나씩 맡아요. 코드가 처음이면 쉬운 C나 D를 골라요. 각자 자기 것을 만들어요.
 1. **Issues → New issue**에서 제목을 표 그대로 써요. 예: `예약을 시간순으로 보여 주기`
 2. 본문에 채울 함수 이름과 끝나는 조건을 써요.
    ```text
-   - 함수: sortByStart
+   - 함수(기능 하나를 하는 코드 묶음): sortByStart
    - 끝나는 조건: 내 테스트의 skip을 지워도 npm test가 통과해요
    ```
 3. 오른쪽 **Assignees**에 나를, **Projects**에 조 보드를 골라요.

@@ -20,6 +20,7 @@ flowchart TD
 3. 탐색기에서 `index.html`을 더블클릭해 브라우저로 확인해요.
 4. 커밋하고 올려요.
    ```bash
+   cd ~/Desktop/github-lesson
    git add index.html
    git commit -m "자기소개 페이지 내용 채우기"
    git push
@@ -36,9 +37,10 @@ flowchart TD
 9. `style.css`의 색을 하나 바꿔 다시 push해요. 1~2분 뒤 반영돼요.
 
 ## 다 됐는지 확인
-- 내 페이지 주소를 채팅에 올려요. 2일차 "우리 반 명함 벽"에서도 써요.
+- 내 페이지 주소를 채팅에 올려요. 오늘 6교시 "우리 반 명함 벽"에서도 써요.
 
 ## 막혔을 때
+- **`not a git repository`가 나와요**: 다른 폴더에 있어요. `cd ~/Desktop/github-lesson`을 먼저 쳐요.
 - **404가 나와요**: 배포에 1~2분 걸려요. **Actions** 탭에서 `pages build and deployment`가 초록색인지 보고 새로고침해요.
 - **Branch 고르는 칸이 없어요**: Source가 **GitHub Actions**예요. **Deploy from a branch**로 바꿔요.
 - **예전 내용이 보여요**: `Ctrl+F5`(macOS `Cmd+Shift+R`)로 새로고침해요.
