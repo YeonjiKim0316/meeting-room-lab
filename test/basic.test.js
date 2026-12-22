@@ -1,29 +1,28 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { isValidTime, isOverlapping, hasConflict } = require("../src/reservation.js");
+const { team, members, visibleMembers, githubUrl } = require("../app.js");
 
-const morning = { room: "소회의실", date: "2027-01-11", start: "10:00", end: "11:00" };
-
-test("종료가 시작보다 늦으면 올바른 시간이다", () => {
-  assert.equal(isValidTime({ start: "10:00", end: "11:00" }), true);
+test("조 이름이 있다", () => {
+  assert.notEqual(team.name, "");
 });
 
-test("종료가 시작보다 빠르면 잘못된 시간이다", () => {
-  assert.equal(isValidTime({ start: "11:00", end: "10:00" }), false);
+test("조원 칸이 네 개다", () => {
+  assert.equal(members.length, 4);
 });
 
-test("10~11시와 10시 30분~11시 30분은 겹친다", () => {
-  assert.equal(isOverlapping(morning, { start: "10:30", end: "11:30" }), true);
+test("이름을 쓴 조원만 보여 준다", () => {
+  const list = [{ name: "길동" }, { name: "" }];
+  assert.deepEqual(visibleMembers(list), [{ name: "길동" }]);
 });
 
-test("10~11시와 14~15시는 겹치지 않는다", () => {
-  assert.equal(isOverlapping(morning, { start: "14:00", end: "15:00" }), false);
+test("첫 번째 조원의 GitHub 주소를 만든다", () => {
+  assert.equal(githubUrl(members[0]), `https://github.com/${members[0].github}`);
 });
 
-test("같은 회의실에서 시간이 겹치면 예약할 수 없다", () => {
-  assert.equal(hasConflict([morning], { ...morning, start: "10:30", end: "11:30" }), true);
+test("전화번호가 들어 있지 않다", () => {
+  assert.doesNotMatch(JSON.stringify({ team, members }), /01\d[- ]?\d{3,4}[- ]?\d{4}/);
 });
 
-test("다른 회의실이면 시간이 겹쳐도 예약할 수 있다", () => {
-  assert.equal(hasConflict([morning], { ...morning, room: "대회의실" }), false);
+test("이메일 주소가 들어 있지 않다", () => {
+  assert.doesNotMatch(JSON.stringify({ team, members }), /@/);
 });

@@ -22,7 +22,7 @@ flowchart LR
 
 ### 1. 조장: CodeRabbit 설치하기
 1. https://coderabbit.ai 에서 **Login with GitHub**으로 가입해요.
-2. 설치할 곳은 **조직**, 범위는 **Only select repositories → meeting-room**이에요.
+2. 설치할 곳은 **조직**, 범위는 **Only select repositories → team-portfolio**이에요.
 
 ### 2. 조원 1: 설정 파일 옮기기
 ```bash
