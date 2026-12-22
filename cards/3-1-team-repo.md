@@ -1,0 +1,54 @@
+# 카드 3-1. 조 저장소 준비하기
+> 3일차 1교시 · 예상 시간 25분 · 조 활동(2~4명)
+
+## 목표
+- 조 이름의 Organization(조직)에 이틀 동안 키울 저장소를 만들어요.
+- 조원 모두 저장소를 받아 페이지를 열고 테스트를 돌려요.
+
+## 시작 전 상태
+- `node -v`를 치면 버전이 나와요.
+- 조장 1명을 정했어요. 조장은 화면을 공유해요.
+
+## 한눈에 보기
+```mermaid
+flowchart LR
+  T["강사 템플릿"] -- "Use this template" --> O["조 조직의 저장소"]
+  O -- clone --> A["조장 컴퓨터"]
+  O -- clone --> B["조원 컴퓨터"]
+```
+
+## 따라 하기
+
+### 1. 조장: 조직 만들기
+1. 내 사진 → **Your organizations** → **New organization** → **Create a free organization**을 눌러요.
+
+   ![새 Organization 만들기: Free 플랜과 이름 칸](img/14-new-org.svg)
+2. 이름은 영어 조 이름(예: `git-class-team3`)이에요. 이미 있으면 숫자를 붙여요.
+3. 초대 화면에서 조원 아이디를 모두 넣어요.
+4. 조직 **Settings → Member privileges → Base permissions**를 **Write**로 바꿔요.
+
+### 2. 조원: 초대 수락하기
+메일이나 GitHub 알림에서 **Join**을 눌러요.
+
+### 3. 조장: 저장소 만들기
+1. 강사가 준 템플릿 주소에서 **Use this template → Create a new repository**를 눌러요.
+2. **Include all branches**를 체크해요. 늦었을 때 따라잡는 완성본이 함께 와요.
+3. **Owner**는 조직, 이름은 `meeting-room`, **Public**으로 만들어요.
+
+### 4. 모두: 받아서 열어 보기
+```bash
+cd ~/Desktop
+git clone https://github.com/조직이름/meeting-room.git
+cd meeting-room
+npm test
+```
+`pass 6`, `skipped 4`가 나오면 성공이에요. `index.html`을 더블클릭해 예약을 하나 넣어 봐요.
+
+## 다 됐는지 확인
+- 조장은 저장소 주소를, 조원은 `npm test` 결과를 채팅에 올려요.
+
+## 막혔을 때
+- **Owner에 조직이 안 보여요**: 저장소는 조장이 만들어요.
+- **`node`나 `npm`을 찾을 수 없대요**: Node.js LTS를 설치하고 터미널을 완전히 닫았다가 열어요.
+- **PowerShell에서 `npm`이 막혀요**: Git Bash에서 해요. 안 되면 `node --test`를 써요.
+- **예약이 다른 사람에게 안 보여요**: 정상이에요. 예약은 내 브라우저에만 저장돼요.
