@@ -29,6 +29,6 @@ test("이슈 C: 회의 길이를 분으로 계산한다", () => {
   assert.equal(getDurationMinutes(late), 90);
 });
 
-test("이슈 D: 회의실 이름에 정원을 붙인다", { skip: "아직 안 만들었어요" }, () => {
+test("이슈 D: 회의실 이름에 정원을 붙인다", () => {
   assert.equal(formatRoomLabel({ name: "소회의실", capacity: 4 }), "소회의실 (4명)");
 });

@@ -56,7 +56,7 @@ function getDurationMinutes(reservation) {
 
 // 이슈 D: "소회의실 (4명)"처럼 정원을 붙인 이름
 function formatRoomLabel(room) {
-  return room.name;
+  return `${room.name} (${room.capacity}명)`;
 }
 
 // ---------- 4일차에 AI와 함께 채울 규칙 ----------
