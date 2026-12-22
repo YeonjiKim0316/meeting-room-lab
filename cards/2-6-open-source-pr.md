@@ -23,7 +23,7 @@ flowchart LR
 1. 명함 벽 저장소의 **Fork → Create fork**를 눌러요. 주소가 `github.com/내아이디/class-wall`이면 성공이에요.
 2. **내 Fork**를 clone하고 브랜치를 만들어요.
    ```bash
-   cd ~/Desktop
+   cd ~/Desktop/git-class
    git clone https://github.com/내아이디/class-wall.git
    cd class-wall
    git switch -c add-card-내아이디
