@@ -1,0 +1,14 @@
+# 저장소에서 GitHub Actions를 처음 깨우는 워크플로예요. 지우지 않아요.
+name: 준비 확인
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ready:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 인사하기
+        run: echo "GitHub Actions를 쓸 준비가 됐어요"
