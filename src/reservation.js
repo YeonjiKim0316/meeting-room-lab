@@ -88,7 +88,8 @@ function checkCapacity(reservation) {
 
 // 이슈 H: 회의 이름 길이
 function checkTitle(reservation) {
-  return "";
+  const length = reservation.title.trim().length;
+  return length >= 2 && length <= 20 ? "" : "회의 이름은 2~20자로 써 주세요.";
 }
 
 // 모든 규칙을 검사해 문제 문장을 모아요. 빈 배열이면 예약할 수 있어요.
