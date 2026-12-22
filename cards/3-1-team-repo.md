@@ -35,7 +35,11 @@ flowchart LR
 2. **Include all branches**를 체크해요. 늦었을 때 따라잡는 완성본이 함께 와요.
 3. **Owner**는 조직, 이름은 `meeting-room`, **Public**으로 만들어요.
 
-### 4. 모두: 받아서 열어 보기
+### 4. 조장: Actions 깨우기
+1. 저장소 **Actions** 탭에서 **준비 확인**이 초록인지 봐요.
+2. 실행이 없으면 왼쪽 **준비 확인 → Run workflow → Run workflow**를 눌러요. 3일차 5교시 전에 한 번은 초록이어야 해요.
+
+### 5. 모두: 받아서 열어 보기
 ```bash
 cd ~/Desktop
 git clone https://github.com/조직이름/meeting-room.git
