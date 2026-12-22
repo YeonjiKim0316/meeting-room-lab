@@ -67,6 +67,7 @@ git switch -c feature/break-test
 git commit -am "일부러 깨뜨리기"
 git push -u origin feature/break-test
 ```
+GitHub에서 **Compare & pull request**를 눌러 PR(base `develop`)을 열어요.
 
 ### 4. 모두: 잠긴 머지 버튼 보기
 PR 아래에 빨간 X가 뜨고 머지 버튼이 잠겨요. **Details**에서 어떤 테스트가 실패했는지 찾아요.
