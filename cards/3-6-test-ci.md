@@ -6,7 +6,7 @@
 - 테스트가 실패하면 머지할 수 없게 막아요.
 
 ## 시작 전 상태
-- 카드 3-5에서 워크플로를 한 번 실행해 봤어요.
+- 카드 3-5에서 내 저장소의 워크플로를 실행해 봤어요. 이제 **조 저장소**로 돌아와요.
 - 역할을 정해요: **작성** 1명, **실험** 1명, **규칙** 조장. 2명이면 작성과 실험을 한 사람이 해요.
 
 ## 한눈에 보기
@@ -21,6 +21,7 @@ flowchart LR
 
 ### 1. 작성: CI 만들기
 ```bash
+cd ~/Desktop/team-portfolio
 git switch develop
 git pull
 git switch -c feature/ci
@@ -58,11 +59,12 @@ PR(base `develop`)을 열고 **CI / test**가 초록이 되면 다른 조원이 
 
 ### 3. 실험: 테스트를 깨는 PR 열기
 ```bash
+cd ~/Desktop/team-portfolio
 git switch develop
 git pull
 git switch -c feature/break-test
 ```
-`src/reservation.js`의 `isValidTime`에서 `>`를 `<`로 바꾸고 `npm test`가 실패하는지 봐요.
+`app.js`의 `visibleMembers`에서 `!==`를 `===`로 바꾸고 `npm test`가 실패하는지 봐요.
 ```bash
 git commit -am "일부러 깨뜨리기"
 git push -u origin feature/break-test
@@ -75,10 +77,11 @@ PR 아래에 빨간 X가 뜨고 머지 버튼이 잠겨요. **Details**에서 �
 ![CI가 실패해 Merge 버튼이 잠긴 PR 아래쪽](img/3-6-checks-blocked.svg)
 
 ### 5. 실험: 고쳐서 초록 보기
-`<`를 `>`로 되돌려 커밋하고 push하면 초록이 돼요. 바뀐 것이 없으니 **Close pull request**로 닫아요.
+`===`를 `!==`로 되돌려 커밋하고 push하면 초록이 돼요. 바뀐 것이 없으니 **Close pull request**로 닫아요.
 
 ### 6. 모두: 최신으로 받기
 ```bash
+cd ~/Desktop/team-portfolio
 git switch develop
 git pull
 ```

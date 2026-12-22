@@ -1,7 +1,7 @@
 {
   "name": "meeting-room-lab",
   "private": true,
-  "description": "회의실 예약 페이지 (Git/GitHub 특강 2차 실습)",
+  "description": "조 포트폴리오 (Git/GitHub 특강 2차 실습)",
   "scripts": {
     "test": "node --test"
   }
