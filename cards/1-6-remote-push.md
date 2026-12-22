@@ -18,6 +18,8 @@ flowchart LR
   R -- "pull (fetch + 합치기)" --> L
 ```
 
+`origin`은 GitHub 저장소 주소에 붙인 **별명**이에요. 긴 주소 대신 써요. clone하면 저절로 붙고, C에서는 직접 붙여요.
+
 ## 따라 하기
 
 ### A. GitHub 저장소를 내 컴퓨터로 가져오기
