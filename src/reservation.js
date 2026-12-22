@@ -81,7 +81,9 @@ function checkMaxDuration(reservation) {
 
 // 이슈 G: 회의실 정원
 function checkCapacity(reservation) {
-  return "";
+  const room = ROOMS.find((item) => item.name === reservation.room);
+  if (reservation.people <= room.capacity) return "";
+  return `${room.name}은 ${room.capacity}명까지 쓸 수 있어요.`;
 }
 
 // 이슈 H: 회의 이름 길이
