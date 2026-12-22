@@ -15,3 +15,12 @@ jobs:
           node-version: lts/*
       - name: 테스트 실행
         run: npm test
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: 코드 검사
+        run: npx --yes eslint@10.16.0 .
