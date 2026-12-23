@@ -1,49 +1,53 @@
-# 카드 1-8. 혼자서 한 바퀴
-> 1일차 8교시 · 예상 시간 25분
+# 카드 1-8. Copilot과 꾸미고 커밋 3번
+> 1일차 8교시 · 예상 시간 30분
 
 ## 목표
-- 오늘 배운 것을 카드를 보지 않고 처음부터 끝까지 해요.
+- 내 사이트를 마음대로 꾸미면서 고치기, 커밋, 올리기를 세 번 해요.
+- 서로의 사이트를 구경해요.
 
 ## 시작 전 상태
-- 카드 1-7까지 끝났어요. 막힐 때만 요약표를 봐요.
+- 내 포트폴리오가 공개돼 있어요(카드 1-7).
 
 ## 한눈에 보기
 ```mermaid
 flowchart LR
-  A["폴더 만들기"] --> B["git init"] --> C["커밋 3개"] --> D["GitHub에 push"] --> E["revert 1번"] --> F["다시 push"]
+  A["Copilot에게 부탁"] --> B["바뀐 줄 읽기"] --> C["화면 확인"] --> D["커밋"] --> E["Sync Changes"]
+  E -. "세 번" .-> A
 ```
 
 ## 따라 하기
 
-### 1. 저장소 만들기
-`git-class` 폴더 안에 `my-favorites` 폴더를 만들고 Git 저장소로 만들어요.
+### 1. 꾸밀 것 세 가지 고르기
+| 해 볼 것 | 부탁하는 말 |
+|---|---|
+| 색 바꾸기 | `app.css의 색 두 개를 바다 느낌으로 바꿔 줘. 글자가 잘 보여야 해.` |
+| 소개 다듬기 | `app.js의 intro를 자연스러운 한 문장으로 다듬어 줘. 없는 내용은 넣지 마.` |
+| 모양 바꾸기 | `app.css에서 목록을 카드처럼 보이게 해 줘. 다른 파일은 고치지 마.` |
+| 내 생각대로 | 한 번에 한 가지만 부탁해요 |
 
-### 2. 커밋 3개 쌓기
-1. `movies.md`에 좋아하는 영화 하나를 쓰고 커밋해요.
-2. `foods.md`에 좋아하는 음식 하나를 쓰고 커밋해요.
-3. `movies.md`에 한 줄을 더하고 커밋해요.
+작은 것은 직접 고쳐도 돼요. 예: `app.css` 위쪽의 색 이름을 `navy`로 바꾸기
 
-메시지만 읽어도 무엇을 했는지 알 수 있게 써요.
+### 2. 하나씩 커밋하기
+한 가지를 바꿀 때마다 확인하고 커밋해요.
+1. 바뀐 줄을 읽고, `index.html`을 새로고침해 화면을 봐요.
+2. 마음에 들면 **Keep**, 아니면 **Undo**를 눌러요.
+3. 메시지를 쓰고 커밋해요. 메시지 칸의 반짝이(**Generate Commit Message**)가 써 준 말을 고쳐 써도 돼요.
+4. **Sync Changes**로 올려요.
 
-### 3. GitHub에 올리기
-GitHub에 README 없이 빈 저장소 `my-favorites`를 만들고 연결해 push해요.
-
-### 4. 되돌리기
-마지막 커밋을 기록을 지우지 않고 취소한 뒤 다시 push해요.
-
-### 5. 짝과 확인하기
-저장소 주소를 바꿔 보고, 커밋 4개의 메시지만으로 무슨 일을 했는지 맞혀 봐요.
+### 3. 짝과 구경하기
+1. 사이트 주소를 바꿔 봐요.
+2. 짝의 저장소에서 **Commits**를 눌러요. 메시지 세 개만 읽고 무엇을 바꿨는지 맞혀 봐요.
 
 ## 퀴즈
-<details><summary>1. <code>git add</code>한 파일은 어디에 있나요?</summary>
+<details><summary>1. <b>+</b>를 눌러 담은 파일은 어디에 있나요?</summary>
 
 스테이징이에요. 아직 커밋된 것은 아니에요.
 
 </details>
 
-<details><summary>2. push한 커밋을 취소할 때 reset 대신 revert를 쓰는 이유는요?</summary>
+<details><summary>2. 커밋했는데 GitHub에 안 보여요. 무엇을 안 했나요?</summary>
 
-이미 받아 간 사람과 기록이 어긋나지 않아요.
+Sync Changes(push)예요. 커밋은 내 컴퓨터에만 쌓여요.
 
 </details>
 
@@ -54,28 +58,9 @@ GitHub에 README 없이 빈 저장소 `my-favorites`를 만들고 연결해 push
 </details>
 
 ## 다 됐는지 확인
-- `git log --oneline` 결과 4줄과 저장소 주소를 채팅에 올려요.
+- 내 사이트 주소와 커밋 세 개가 보이는 **Commits** 화면을 채팅에 올려요.
 
 ## 막혔을 때
-<details><summary>명령 전체 보기</summary>
-
-```bash
-cd ~/Desktop/git-class
-mkdir my-favorites
-cd my-favorites
-git init
-echo "- 인사이드 아웃" > movies.md
-git add movies.md
-git commit -m "좋아하는 영화 추가"
-echo "- 떡볶이" > foods.md
-git add foods.md
-git commit -m "좋아하는 음식 추가"
-echo "- 토이 스토리" >> movies.md
-git commit -am "영화 하나 더 추가"
-git remote add origin https://github.com/내아이디/my-favorites.git
-git push -u origin main
-git revert HEAD --no-edit
-git push
-```
-
-</details>
+- **화면이 이상해졌어요**: 파일 옆 **↶**(Discard Changes)로 마지막 커밋 상태로 돌아가요.
+- **사이트가 안 바뀌어요**: 1~2분 기다렸다가 `Ctrl+F5`로 새로고침해요.
+- **Copilot 사용량을 다 썼대요**: 색 이름과 소개를 직접 바꿔요. 커밋 연습은 똑같이 할 수 있어요.

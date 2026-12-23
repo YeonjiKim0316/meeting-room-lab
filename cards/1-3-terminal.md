@@ -37,35 +37,35 @@ ls
 cd ~/Desktop
 mkdir git-class
 cd git-class
-mkdir terminal-practice
-cd terminal-practice
+mkdir git-practice
+cd git-practice
 pwd
 ```
-바탕화면에 `git-class` 폴더가 생겼는지 눈으로도 봐요.
+바탕화면에 `git-class` 폴더가 생겼는지 눈으로도 봐요. `git-practice` 폴더는 5교시부터 다시 써요.
 
 ### 4. 파일 만들고 읽기
 ```bash
-echo "안녕, 터미널" > hello.txt
+echo "안녕, 터미널" > hello.md
 ls
-cat hello.txt
-echo "두 번째 줄" >> hello.txt
-cat hello.txt
+cat hello.md
+echo "두 번째 줄" >> hello.md
+cat hello.md
 ```
 `>`는 새로 쓰고, `>>`는 뒤에 이어 써요.
 
 ### 5. 편하게 쓰기
-1. `cd ..`로 나간 뒤 `cd ter`까지 치고 `Tab`을 눌러요. 이름이 저절로 채워져요.
+1. `cd ..`로 나간 뒤 `cd git`까지 치고 `Tab`을 눌러요. 이름이 저절로 채워져요.
 2. `↑`를 눌러요. 방금 친 명령이 다시 나와요.
 3. `cat`만 치고 Enter를 눌러 봐요. 멈춘 것 같으면 `Ctrl+C`로 빠져나와요.
 
 ### 6. VS Code로 열기
 ```bash
-cd ~/Desktop/git-class/terminal-practice
+cd ~/Desktop/git-class/git-practice
 code .
 ```
 
 ## 다 됐는지 확인
-- `pwd`와 `cat hello.txt` 결과가 보이는 캡처를 채팅에 올려요.
+- `pwd`와 `cat hello.md` 결과가 보이는 캡처를 채팅에 올려요.
 
 ## 막혔을 때
 - **`cd ~/Desktop`에서 `No such file or directory`**: 바탕화면이 OneDrive 안에 있을 수 있어요. `cd ~/OneDrive/Desktop`이나 `cd ~/OneDrive/"바탕 화면"`을 해 봐요. 되는 경로를 적어 두고 다음 카드의 `~/Desktop` 자리에도 써요.

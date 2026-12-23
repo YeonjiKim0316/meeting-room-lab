@@ -1,119 +1,83 @@
 # 한 장 요약표
 > 부록 · 수업 내내 옆에 띄워 두고 보는 카드
 
-## 처음 한 번만
-| 하고 싶은 것 | 명령 |
-|---|---|
-| 이름 알려 주기 | `git config --global user.name "이름"` |
-| 이메일 알려 주기 | `git config --global user.email "숫자+아이디@users.noreply.github.com"` |
-| 설정 확인 | `git config --global --list` |
-
-## 매일 쓰는 흐름
-```bash
-git switch main
-git pull
-git switch -c 브랜치이름
-# ... 파일 고치기 ...
-git status
-git add 파일
-git commit -m "무엇을 했는지"
-git push -u origin 브랜치이름  # 올린 뒤 PR을 열어요
-```
-
+## 매일 하는 한 바퀴
 ```mermaid
-flowchart TD
-  M["main 최신으로<br/>switch · pull"] --> B["브랜치 만들기<br/>switch -c"] --> E["고치기"] --> A["add · commit"] --> P["push"] --> R["PR · 리뷰 · 머지"]
-  R -. "다음 작업" .-> M
+flowchart LR
+  I["이슈"] --> S["Sync Changes"] --> B["브랜치"] --> E["고치기<br/>Copilot과 함께"] --> C["확인하고 커밋"] --> P["Publish Branch"] --> R["PR · 리뷰 · 머지"]
 ```
 
-## 상태 보기
-| 하고 싶은 것 | 명령 |
-|---|---|
-| 지금 상태 | `git status` |
-| 바뀐 내용(담기 전) | `git diff` |
-| 커밋 기록 한 줄씩 | `git log --oneline` |
-| 갈라진 모양까지 | `git log --oneline --graph --all` |
-| 브랜치 목록 | `git branch` |
-| 연결된 원격 주소 | `git remote -v` |
+## VS Code 버튼
+| 하고 싶은 것 | 버튼 | 같은 명령 |
+|---|---|---|
+| 저장소 받기 | `Ctrl+Shift+P` → `Git: Clone` | `git clone 주소` |
+| 바뀐 곳 보기 | **Source Control**(`Ctrl+Shift+G`)에서 파일 누르기 | `git diff` |
+| 담기 | 파일 옆 **+** | `git add 파일` |
+| 커밋 | 메시지 쓰고 **Commit** | `git commit -m "메시지"` |
+| 커밋 전으로 되돌리기 | 파일 옆 **↶** | `git restore 파일` |
+| 받고 올리기 | **Sync Changes** | `git pull` 후 `git push` |
+| 브랜치 만들기 | 왼쪽 아래 브랜치 이름 → **Create new branch...** | `git switch -c 이름` |
+| 브랜치 바꾸기 | 왼쪽 아래 브랜치 이름 | `git switch 이름` |
+| 새 브랜치 올리기 | **Publish Branch** | `git push -u origin 이름` |
+| 폴더를 저장소로 | **Initialize Repository** | `git init` |
 
-## 저장소 만들고 연결하기
-| 하고 싶은 것 | 명령 |
-|---|---|
-| 지금 폴더를 저장소로 | `git init` |
-| GitHub 저장소 가져오기 | `git clone 주소` |
-| 빈 GitHub 저장소와 연결 | `git remote add origin 주소` 후 `git push -u origin main` |
-| GitHub 소식만 가져오기 | `git fetch` |
-| 가져와서 합치기 | `git pull` |
-
-## 브랜치
-| 하고 싶은 것 | 명령 |
-|---|---|
-| 만들고 옮겨 가기 | `git switch -c 이름` |
-| 옮겨 가기 | `git switch 이름` |
-| 지금 브랜치에 합치기 | `git merge 이름` |
-| 지우기(합친 뒤) | `git branch -d 이름` |
-| 태그 붙이고 올리기 | `git tag v1.0` 후 `git push origin v1.0` |
-
-## 되돌리기
-| 상황 | 명령 |
-|---|---|
-| 고치던 파일 되돌리기(add 전) | `git restore 파일` |
-| 담은 파일 빼기 | `git restore --staged 파일` |
-| 방금 커밋 메시지 고치기(push 전) | `git commit --amend -m "새 메시지"` |
-| 이미 올린 커밋 취소 | `git revert 커밋번호` |
-| 충돌 난 병합 그만두기 | `git merge --abort` |
-
-## 충돌이 나면
-`<<<<<<<`, `=======`, `>>>>>>>` 줄을 지우고 남길 내용만 둔 뒤 `git add 파일` → `git commit -m "충돌 해결"` → `git push`
+macOS는 `Ctrl` 대신 `Cmd`예요. **Source Control**은 `Ctrl+Shift+G` 그대로예요.
 
 ## GitHub 화면 어디에 있나요
 | 하고 싶은 것 | 위치 |
 |---|---|
-| 짝 초대 | **Settings → Collaborators → Add people** |
-| 웹페이지 공개 | **Settings → Pages** |
 | 할 일 만들기 | **Issues → New issue** |
 | PR 열기 | **Compare & pull request** 또는 **Pull requests → New pull request** |
+| 이슈 저절로 닫기 | PR 본문에 `Closes #번호` |
 | PR 승인 | **Files changed → Review changes → Approve** |
-| 남의 저장소에 기여 | **Fork** → 내 Fork에서 작업 → 원본으로 PR |
-| 브랜치 보호 규칙 | **Settings → Rules → Rulesets** |
+| 머지한 PR 되돌리기 | 머지된 PR 아래쪽 **Revert** |
+| 짝 초대 | **Settings → Collaborators → Add people** |
+| 웹페이지 공개 | **Settings → Pages** |
+| 자동 검사 결과 | **Actions** |
 | 조직 만들기 | 내 사진 → **Organizations → New organization** |
-| 조직에서 내 역할 보기 | 조직 → **People** |
-| 조직 첫 화면 꾸미기 | 조직의 `.github` 저장소 → `profile/README.md` |
 | 보드 만들기 | 조직 → **Projects → New project → Board** |
-| 자동 검사 결과 | 저장소 → **Actions** |
 | 기본 브랜치 바꾸기 | **Settings → General → Default branch** |
-| 웹 편집기 | 저장소 화면에서 `.` 키 |
+| 브랜치 보호 규칙 | **Settings → Rules → Rulesets** |
+| 버전 내기 | **Releases → Draft a new release** |
+
+## 충돌이 나면
+1. **Source Control ⋯ → Pull, Push → Fetch**
+2. **⋯ → Branch → Merge...** → `origin/main`(3일차부터는 `origin/develop`)
+3. **Accept Current**(내 것) / **Accept Incoming**(받아 온 것) / **Accept Both**(둘 다)
+4. **+** → **Commit** → **Sync Changes**
 
 ## Git flow (3일차부터)
-| 브랜치 | 어디서 나와요 | PR의 base |
+| 브랜치 | 어디서 만들어요 | PR의 base |
 |---|---|---|
 | `feature/…` | `develop` | `develop` |
-| `release/…` | `develop` | `main`, `develop` 두 번 |
-| `hotfix/…` | `main` | `main`, `develop` 두 번 |
-
-```bash
-git switch develop
-git pull
-git switch -c feature/번호-설명
-npm test
-git push -u origin feature/번호-설명
-```
+| 릴리스 | `develop` 그대로 | `main` |
+| `hotfix/…` | `main` | `main`, 그다음 `main`에서 `develop`으로 |
 
 ## AI와 일하는 순서 (4일차)
-이슈의 예시표 → AI가 테스트 → 빨간색 확인 → AI가 구현 → 바뀐 줄 읽기 → 사람이 커밋 → `test`·`lint` → AI 리뷰 판정 → 사람이 승인
+이슈의 예시표 → AI가 테스트와 코드 → 화면에서 확인 → 바뀐 줄 읽기 → 사람이 커밋 → `test`·`lint` → AI 리뷰에 답하기 → 사람이 승인
 
-## VS Code Copilot (2일차부터, 손으로 한 번 한 뒤에)
-- 채팅: `Ctrl+Alt+I`(macOS `Ctrl+Cmd+I`), 모드는 **Ask**. 4일차에는 파일을 고치는 **Agent**도 써요.
-- 실패한 명령 옆 반짝이 → **Explain using Copilot**
-- 메시지 칸 반짝이 → **Generate Commit Message**
-- 코드 선택 → 오른쪽 클릭 → Copilot **Review**
-- 준 명령은 이해한 뒤에 쳐요. 비밀번호, 회사 코드, 고객 정보는 넣지 않아요.
+- Chat 열기: `Ctrl+Alt+I`(macOS `Ctrl+Cmd+I`). **Ask**는 답만, **Agent**는 파일을 고쳐요.
+- 메시지 칸 반짝이는 커밋 메시지를 써 줘요.
 
-## CodeRabbit 명령 (PR 댓글)
-`@coderabbitai review`(리뷰 요청), `@coderabbitai full review`(처음부터 다시), `@coderabbitai help`
+## 터미널에서 쓰는 명령
+| 하고 싶은 것 | 명령 |
+|---|---|
+| 지금 폴더 / 안에 있는 것 | `pwd` / `ls` |
+| 폴더로 들어가기 / 나가기 | `cd 폴더이름` / `cd ..` |
+| 지금 상태 | `git status` |
+| 커밋 기록 | `git log --oneline` |
+| GitHub 소식만 가져오기 | `git fetch` |
+| 빈 GitHub 저장소와 연결 | `git remote add origin 주소` 후 `git push -u origin main` |
+| 담은 파일 빼기 | `git restore --staged 파일` |
+| 방금 커밋 고치기(올리기 전) | `git commit --amend -m "새 메시지"` |
+| 이미 올린 커밋 취소 | `git revert 커밋번호` |
+| 하던 일 잠깐 치우기 / 꺼내기 | `git stash` / `git stash pop` |
+| 커밋 하나만 가져오기 | `git cherry-pick 커밋번호` |
+| 테스트 돌리기 | `npm test` |
 
 ## 꼭 지킬 것
-- 커밋 전에 `git status`를 봐요.
 - 비밀번호, API 키, `.env`는 커밋하지 않아요.
-- push한 커밋은 revert로 되돌려요.
+- 회사 코드, 고객 정보, 비밀번호는 AI에게 넣지 않아요.
+- 올린 커밋은 지우지 말고 되돌려요(revert).
 - 한 커밋, 한 PR에는 한 가지 일만 담아요.
+- 설명할 수 없는 코드는 커밋하지 않아요.

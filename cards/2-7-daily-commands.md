@@ -23,6 +23,7 @@ flowchart TD
 ### 1. stash: 하던 일을 잠깐 치워 두기
 커밋하기 애매한데 급히 다른 브랜치로 가야 할 때 써요.
 ```bash
+cd ~/Desktop/git-class/git-practice
 echo "하다 만 작업" >> hello.md
 git stash
 git status
@@ -33,6 +34,7 @@ git restore hello.md
 - 새 파일까지 치우려면 `git stash -u`를 써요.
 
 ### 2. cherry-pick: 다른 브랜치의 커밋 하나만 가져오기
+`git switch -c 이름`은 브랜치를 만들어 옮겨 가는 명령이에요. VS Code의 **Create new branch...**와 같아요.
 ```bash
 git switch -c experiment
 echo "쓸 만한 수정" > useful.md
@@ -76,7 +78,7 @@ git log --oneline -3
 - `git log --oneline --graph --all -5` 결과를 채팅에 올려요.
 
 ## 막혔을 때
-- **`git stash pop`에서 충돌이 나요**: 카드 2-4처럼 해결한 뒤 `git stash drop`으로 정리해요.
+- **`git stash pop`에서 충돌이 나요**: 카드 2-5처럼 해결한 뒤 `git stash drop`으로 정리해요.
 - **cherry-pick에서 충돌이 나요**: 해결하고 `git add` → `git cherry-pick --continue`. 그만두려면 `--abort`.
-- **rebase 편집기가 vim으로 열려요**: `Esc` → `:q!` → Enter 후 `git rebase --abort`. 카드 0의 `core.editor`를 확인해요.
+- **rebase 편집기가 vim으로 열려요**: `Esc` → `:q!` → Enter 후 `git rebase --abort`로 돌아가요.
 - **`reset --hard`는 커밋 안 한 변경을 지워요**: reflog로도 못 살려요. 먼저 커밋하거나 stash해요.
