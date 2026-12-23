@@ -1,5 +1,5 @@
-# 카드 1-7. 실수 되돌리기
-> 1일차 7교시 · 예상 시간 20분
+# 카드 1-6. 실수 되돌리기
+> 1일차 6교시 · 예상 시간 20분
 
 ## 목표
 - 방금 한 커밋의 메시지나 빠뜨린 파일을 고쳐요(amend).
@@ -7,7 +7,7 @@
 - 이미 올린 커밋은 기록을 지우지 않고 되돌려요(revert).
 
 ## 시작 전 상태
-- 카드 1-4의 `git-practice`가 있고 GitHub에 push되어 있어요.
+- 카드 1-5에서 `git-practice`를 GitHub에 올렸어요.
 
 ## 상황별로 고르기
 ```mermaid
@@ -85,7 +85,7 @@ git restore hello.md
 - `git log --oneline -5`에서 `Revert "잘못된 커밋"`이 보이는 화면을 채팅에 올려요.
 
 ## 막혔을 때
-- **amend 후 push가 `rejected`예요**: 올린 커밋을 amend했어요. `git pull` 후 push하고, 다음부터 revert를 써요.
-- **revert 중 편집기가 열렸어요**: 저장하고 닫아요.
+- **amend 후 push가 `rejected`예요**: 올린 커밋을 amend했어요. `git pull --no-rebase` 후 push하고, 다음부터 revert를 써요.
+- **글자를 쓰는 화면에 갇혔어요**: `Esc`를 누르고 `:wq`를 친 뒤 Enter를 눌러요.
 - **`git commit -am`이 새 파일을 안 담아요**: `-a`는 추적 중인 파일만 담아요. 새 파일은 `git add`부터 해요.
 - **restore한 내용을 살리고 싶어요**: 커밋 안 한 변경은 못 살려요. 중요하면 먼저 커밋해요.

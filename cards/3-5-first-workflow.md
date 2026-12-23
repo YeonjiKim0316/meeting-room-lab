@@ -6,9 +6,10 @@
 - 테스트를 통과해야만 내 포트폴리오가 공개되게 해요.
 
 ## 시작 전 상태
-- 2일차에 만든 내 포트폴리오 `github-lesson`이 공개돼 있어요.
+- 1일차에 만든 내 포트폴리오 `github-lesson`이 공개돼 있어요.
 - 이번 카드는 조 저장소가 아니라 **내 저장소**에서 해요.
-- 포트폴리오를 못 끝냈으면 맨 아래 **1차를 못 끝냈을 때**부터 해요.
+- VS Code로 `github-lesson`을 열고 `main`에서 **Sync Changes**를 눌렀어요.
+- 포트폴리오를 못 끝냈으면 강사에게 말해요. 완성본을 드려요.
 
 ## 워크플로 구조
 **이벤트**가 생기면 **러너**(GitHub이 빌려주는 컴퓨터)가 **잡**을 하나씩 하고, 잡은 여러 **스텝**으로 되어 있어요.
@@ -22,10 +23,8 @@ flowchart LR
 ## 따라 하기
 
 ### 1. 내 컴퓨터에서 먼저 검사하기
+VS Code 터미널에서 돌려요.
 ```bash
-cd ~/Desktop/git-class/github-lesson
-git switch main
-git pull
 npm test
 ```
 `pass 4`가 나와야 해요. 실패하면 이름을 읽고 `app.js`를 고쳐요. 검사하는 것은 네 가지예요.
@@ -40,11 +39,8 @@ npm test
 ### 2. 공개 방식 바꾸기
 내 저장소 **Settings → Pages → Source**를 **GitHub Actions**로 바꿔요.
 
-### 3. 워크플로 쓰기
-```bash
-mkdir -p .github/workflows
-```
-`.github/workflows/site.yml`을 만들고 붙여 넣어요. 들여쓰기는 빈칸 2개예요.
+### 3. 워크플로 넣기
+VS Code 탐색기에서 **New File**을 누르고 이름에 `.github/workflows/site.yml`을 써요. 폴더까지 한 번에 만들어져요. 아래를 통째로 복사해 붙여 넣어요.
 ```yaml
 name: 테스트하고 공개하기
 on:
@@ -80,36 +76,18 @@ jobs:
           path: _site
       - uses: actions/deploy-pages@v5
 ```
-`needs: test`가 "test가 초록일 때만 deploy를 해요"라는 뜻이에요.
+`needs: test`가 "test가 초록일 때만 deploy를 해요"라는 뜻이에요. 다른 줄이 궁금하면 파일을 연 채로 Copilot Chat에 "이 파일을 처음 보는 사람에게 다섯 줄로 설명해 줘"라고 물어요.
 
 ### 4. 올려서 실행 보기
-```bash
-git add .github
-git commit -m "테스트하고 공개하는 워크플로 추가"
-git push
-```
-저장소 **Actions** 탭에서 `test`와 `deploy`가 차례로 초록이 되는지 봐요. **test → 내용 검사하기**의 로그도 읽어요.
+담고 `테스트하고 공개하는 워크플로 추가`로 커밋한 뒤 **Sync Changes**를 눌러요. 저장소 **Actions** 탭에서 `test`와 `deploy`가 차례로 초록이 되는지 봐요. **test → 내용 검사하기**의 로그도 읽어요.
 
 ### 5. 일부러 실패시키기
-1. `app.js`의 `github`에서 `https://`를 지우고 커밋, push해요.
-   ```bash
-   git commit -am "일부러 깨뜨리기"
-   git push
-   ```
-2. `test`는 빨간 X, `deploy`는 건너뜀이에요. 어느 검사에서 멈췄는지 로그에서 찾아요.
+1. `app.js`의 `github`에서 `https://`를 지우고 `일부러 깨뜨리기`로 커밋해 올려요.
+2. `test`는 빨간 X, `deploy`는 건너뜀이에요. 어느 검사에서 멈췄는지 로그에서 찾아요. 로그를 Copilot Chat에 붙이고 "왜 실패했는지 쉽게 설명해 줘"라고 물어도 돼요.
 3. 공개된 사이트를 열어 봐요. 링크가 깨지지 않은 **예전 내용 그대로**예요.
 
 ### 6. 고쳐서 다시 공개하기
-`https://`를 되살리고, 한 줄 소개도 바꿔 올려요.
-```bash
-npm test
-git commit -am "주소 고치고 소개 바꾸기"
-git push
-```
-초록이 되면 사이트에서 바뀐 소개를 확인해요.
-
-## Copilot으로 해 보기 (손으로 한 번 끝낸 뒤에)
-- 실패한 로그를 Chat에 붙이고 "왜 실패했는지 초보자에게 설명해 줘"라고 물어요. 내가 찾은 이유와 같은지 봐요.
+`https://`를 되살리고, 한 줄 소개도 바꿔 `npm test`를 돌려요. 통과하면 커밋해 올려요. 초록이 되면 사이트에서 바뀐 소개를 확인해요.
 
 ## 다 됐는지 확인
 - 빨간 X와 초록 체크가 하나씩 보이는 **Actions** 화면과 내 사이트 주소를 채팅에 올려요.
@@ -118,22 +96,5 @@ git push
 - **실행이 하나도 안 생겨요**: 폴더가 `.github/workflows`인지, `main`에 push했는지 봐요.
 - **`Invalid workflow file`**: 들여쓰기 문제예요. 위 예시와 줄 시작 위치를 비교해요.
 - **`deploy`만 실패해요**: 2번의 Source를 바꾸고 실패한 실행에서 **Re-run jobs**를 눌러요.
-- **`npm test`에서 `Could not read package.json`이 나와요**: 다른 폴더에 있어요. `cd ~/Desktop/git-class/github-lesson`을 먼저 쳐요.
+- **`npm test`에서 `Could not read package.json`이 나와요**: 다른 폴더를 열었어요. **File → Open Folder**로 `github-lesson`을 열어요.
 - **오래 노란색이에요**: 러너를 기다리는 중이에요. 조금 기다려요.
-
-## 1차를 못 끝냈을 때
-`github-lesson` 저장소가 없으면 카드 1-2의 B로 만들고 clone해요. 그다음 2일차까지의 완성본을 가져와요.
-```bash
-cd ~/Desktop/git-class/github-lesson
-git switch main
-git pull
-git fetch https://github.com/<강사아이디>/git-lesson-start.git done/2-8
-git checkout FETCH_HEAD -- .
-```
-`app.js`의 가상 소개를 내 내용으로, `octocat`을 내 아이디로 바꾸고 올려요.
-```bash
-git add .
-git commit -m "2일차 상태로 맞추기"
-git push
-```
-Pages는 위의 2번에서 바로 **GitHub Actions**로 골라요.
