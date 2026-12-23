@@ -15,6 +15,9 @@ flowchart LR
 | 담기 | 파일 옆 **+** | `git add 파일` |
 | 커밋 | 메시지 쓰고 **Commit** | `git commit -m "메시지"` |
 | 커밋 전으로 되돌리기 | 파일 옆 **↶** | `git restore 파일` |
+| 담은 것 빼기 | 파일 옆 **−** | `git restore --staged 파일` |
+| 하던 일 치우기 | **⋯ → Stash → Stash** | `git stash` |
+| 치운 일 꺼내기 | **⋯ → Stash → Pop Latest Stash** | `git stash pop` |
 | 받고 올리기 | **Sync Changes** | `git pull` 후 `git push` |
 | 브랜치 만들기 | 왼쪽 아래 브랜치 이름 → **Create new branch...** | `git switch -c 이름` |
 | 브랜치 바꾸기 | 왼쪽 아래 브랜치 이름 | `git switch 이름` |
@@ -30,6 +33,7 @@ macOS는 `Ctrl` 대신 `Cmd`예요. **Source Control**은 `Ctrl+Shift+G` 그대�
 | PR 열기 | **Compare & pull request** 또는 **Pull requests → New pull request** |
 | 이슈 저절로 닫기 | PR 본문에 `Closes #번호` |
 | PR 승인 | **Files changed → Review changes → Approve** |
+| 고쳐 달라고 하기 | **Files changed → Review changes → Request changes** |
 | 머지한 PR 되돌리기 | 머지된 PR 아래쪽 **Revert** |
 | 짝 초대 | **Settings → Collaborators → Add people** |
 | 웹페이지 공개 | **Settings → Pages** |
@@ -68,12 +72,20 @@ macOS는 `Ctrl` 대신 `Cmd`예요. **Source Control**은 `Ctrl+Shift+G` 그대�
 | 커밋 기록 | `git log --oneline` |
 | GitHub 소식만 가져오기 | `git fetch` |
 | 빈 GitHub 저장소와 연결 | `git remote add origin 주소` 후 `git push -u origin main` |
-| 담은 파일 빼기 | `git restore --staged 파일` |
-| 방금 커밋 고치기(올리기 전) | `git commit --amend -m "새 메시지"` |
 | 이미 올린 커밋 취소 | `git revert 커밋번호` |
-| 하던 일 잠깐 치우기 / 꺼내기 | `git stash` / `git stash pop` |
-| 커밋 하나만 가져오기 | `git cherry-pick 커밋번호` |
 | 테스트 돌리기 | `npm test` |
+
+## 이런 명령도 있어요
+수업에서는 하지 않아요. 필요할 때 찾아 써요.
+
+| 이럴 때 | 명령 |
+|---|---|
+| 방금 커밋의 메시지를 고치고 싶어요 | `git commit --amend -m "새 메시지"` |
+| 다른 브랜치의 커밋 하나만 필요해요 | `git cherry-pick 커밋번호` |
+| 자잘한 커밋 3개를 정리하고 싶어요 | `git rebase -i HEAD~3` |
+| 사라진 커밋을 찾고 싶어요 | `git reflog` |
+
+`--amend`와 `rebase`는 기록을 바꿔요. 아직 올리지 않은 커밋에만 써요.
 
 ## 꼭 지킬 것
 - 비밀번호, API 키, `.env`는 커밋하지 않아요.

@@ -18,13 +18,13 @@
 
 | 카드 | 하는 일 |
 |---|---|
-| [2-1](2-1-issue-til.md) | 이슈로 TIL 남기기 |
+| [2-1](2-1-issue.md) | 사이트에서 고칠 점 이슈로 등록하기 |
 | [2-2](2-2-branch.md) | 브랜치 만들기 |
 | [2-3](2-3-pull-request.md) | PR 열고 머지하기, 되돌리기 |
 | [2-4](2-4-pair-pr.md) | 짝과 PR 주고받기 |
 | [2-5](2-5-conflict.md) | 충돌 해결 |
 | [2-6](2-6-open-source-pr.md) | 첫 오픈소스 PR: 우리 반 명함 벽 |
-| [2-7](2-7-daily-commands.md) | 실무에서 자주 쓰는 명령 |
+| [2-7](2-7-review-stash.md) | 리뷰받고 고치기, 하던 일 치워 두기 |
 | [2-8](2-8-pair-round.md) | 짝과 한 바퀴 |
 
 ## 3일차: Git flow, GitHub Actions, Projects
