@@ -1,76 +1,59 @@
 # 카드 4-1. hotfix로 급한 오류 고치기
-> 4일차 1교시 · 예상 시간 25분 · 조 활동
+> 4일차 1교시 · 예상 시간 30분 · 조 활동
 
 ## 목표
-- 공개된 버전의 오류를 `main`에서 바로 고쳐 내보내요.
-- 고친 내용을 `main`과 `develop` 모두에 합쳐요.
+- 신고를 이슈로 적고, Copilot과 원인을 찾아 `main`에서 바로 고쳐요.
+- 고친 내용을 `develop`에도 합쳐요.
 
 ## 시작 전 상태
-- `v1.0`이 공개됐어요(카드 3-8). 늦었으면 README의 따라잡기로 맞춰요.
+- `v1.0`이 공개됐어요(카드 3-8). 못 끝냈으면 강사에게 말해요.
 
 ## 들어온 신고
 > "조원 2의 **GitHub 보기**를 눌렀는데 조원 1의 GitHub이 열려요. 누구를 눌러도 그래요."
 
 ```mermaid
 flowchart LR
-  M["main v1.0"] --> H["hotfix/1.0.1"]
-  H -- "PR 1" --> M2["main v1.0.1"]
-  H -- "PR 2" --> D["develop"]
+  M["main v1.0"] --> H["hotfix/1.0.1"] -- "PR 1" --> M2["main v1.0.1"] -- "PR 2" --> D["develop"]
 ```
 
 ## 따라 하기
 
 ### 1. 모두: 오류를 눈으로 보기
-공개된 조 포트폴리오에서 여러 조원의 **GitHub 보기**를 눌러요. 테스트가 모두 초록이었는데 왜 못 잡았을지 이야기해요.
+공개된 조 포트폴리오에서 여러 조원의 **GitHub 보기**를 눌러요. 테스트는 모두 초록이었어요. 왜 못 잡았을지 이야기해요.
 
-### 2. 모두: 테스트로 먼저 잡기
-브랜치는 `develop`이 아니라 **`main`에서** 만들어요.
-```bash
-cd ~/Desktop/git-class/team-portfolio
-git switch main
-git pull
-git switch -c hotfix/1.0.1
-```
-`test/basic.test.js` 맨 아래에 붙여 넣고 `npm test`를 돌려요. 새 테스트만 실패해야 해요.
-```js
-test("조원마다 자기 GitHub 주소로 연결한다", () => {
-  assert.equal(githubUrl({ github: "second" }), "https://github.com/second");
-});
-```
+### 2. 조원 1: 신고를 이슈로 적기
+**New issue → 오류 신고**를 골라 "무엇을 했더니, 어떻게 됐고, 원래는 어때야 하는지"를 써요.
 
-### 3. 모두: 고치기
-`app.js`의 `githubUrl` 함수에서 원인을 찾아요. 한 곳만 바꾸면 돼요. 모두 통과하면 화면에서도 확인해요.
-
-### 4. 대표 1명: 올리기
-`index.html`의 버전을 `v1.0.1`로 바꾸고 올려요.
-```bash
-git add app.js test index.html
-git commit -m "GitHub 링크가 모두 조원 1로 가던 오류 수정"
-git push -u origin hotfix/1.0.1
-```
-PR을 두 개 열어요. 하나는 base `main`, 하나는 base `develop`이에요.
-
-### 5. 모두: 승인하고 머지하기
-1. `main` PR을 먼저 머지하고, 브랜치를 둔 채 `develop` PR을 머지해요. 그다음 브랜치를 지워요.
-2. 대표가 태그를 붙여요.
-   ```bash
-   git switch main
-   git pull
-   git tag v1.0.1
-   git push origin v1.0.1
+### 3. 대표 1명: Copilot과 고치기
+화면을 공유하고 함께 봐요.
+1. VS Code에서 **`main`으로 바꾸고** **Sync Changes** 후 `hotfix/1.0.1` 브랜치를 만들어요. 공개된 버전을 고치는 거라 `develop`에서 만들지 않아요.
+2. Copilot Chat **Agent**에 보내요.
+   ```text
+   누구의 "GitHub 보기"를 눌러도 조원 1의 GitHub이 열려.
+   1. app.js에서 원인을 찾아 한 줄만 고쳐 줘.
+   2. 다시 생기지 않게 test/basic.test.js 맨 아래에 두 번째 조원의 주소를 확인하는 테스트를 하나 넣어 줘.
+   3. npm test를 돌려서 통과하는지 봐 줘.
+   commit은 하지 마. 원인을 쉬운 말로 두 줄로 설명해 줘.
    ```
-3. 다른 조원은 연습한 내용을 정리해요.
-   ```bash
-   git restore .
-   git switch develop
-   git pull
-   git branch -D hotfix/1.0.1
-   ```
+   명령을 실행해도 되는지 물으면 `npm test`인지 보고 허락해요.
+3. 바뀐 줄을 함께 읽어요. 원인을 조원에게 말로 설명할 수 있으면 **Keep**을 눌러요.
+4. `index.html`의 버전을 `v1.0.1`로 바꾸고 화면에서 링크를 눌러 확인해요.
+5. `GitHub 링크가 모두 조원 1로 가던 오류 수정`으로 커밋하고 **Publish Branch**를 눌러요.
+
+### 4. 대표: main으로 PR
+PR의 **base를 `main`으로** 바꿔 열어요. 승인받고 머지한 뒤 브랜치를 지워요. 배포가 끝나면 공개된 페이지에서 다시 눌러 봐요.
+
+### 5. 조원 2: develop에도 합치기
+**New pull request**에서 base는 `develop`, compare는 `main`을 골라요. 본문에 `Closes #이슈번호`를 써요. 승인받고 머지하면 이슈가 닫혀요. 빼먹으면 다음 버전에서 같은 오류가 돌아와요.
+
+### 6. 조원 3: 버전 붙이기
+**Releases → Draft a new release**에서 태그 `v1.0.1`, **Target `main`**으로 발행해요. 모두 `develop`에서 **Sync Changes**를 눌러요.
 
 ## 다 됐는지 확인
 - 공개된 페이지에서 조원 2의 **GitHub 보기**를 눌러 열린 주소를 채팅에 올려요.
 
 ## 막혔을 때
-- **원인을 못 찾겠어요**: `members[0]`은 언제나 첫 번째 조원이에요. 함수가 받은 조원은 괄호 안의 `member`예요.
+- **Copilot이 여러 곳을 고쳤어요**: **Undo**를 누르고 "한 줄만 고쳐 줘"를 다시 말해요.
+- **원인을 못 찾겠어요**: `app.js`의 `githubUrl`을 봐요. 함수가 받은 조원은 괄호 안의 `member`예요.
 - **배포했는데 그대로예요**: **Actions**의 배포가 끝났는지 보고 `Ctrl+F5`로 새로고침해요.
-- **develop에 합치는 걸 잊었어요**: 다음 릴리스에서 같은 오류가 돌아와요. PR 2를 꼭 머지해요.
+- **`main`으로 가는 PR에 다른 내용이 섞였어요**: 브랜치를 `develop`에서 만든 거예요. PR을 닫고 `main`에서 다시 만들어요.

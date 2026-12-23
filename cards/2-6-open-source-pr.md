@@ -1,34 +1,31 @@
 # 카드 2-6. 첫 오픈소스 PR: 우리 반 명함 벽
-> 2일차 6교시 · 예상 시간 25분
+> 2일차 6교시 · 예상 시간 20분
 
 ## 목표
-- 쓰기 권한이 없는 저장소에 Fork → Clone → 브랜치 → 커밋 → PR로 기여해요.
-- 내 PR이 자동 검사(CI)를 통과하고 머지되어 웹페이지에 나오는 것을 봐요.
+- 쓰기 권한이 없는 저장소에 PR을 보내요.
+- 내 명함이 자동 검사를 통과하고 웹페이지에 나오는 것을 봐요.
 
 ## 시작 전 상태
-- 카드 2-1의 내 페이지 주소(`https://내아이디.github.io/github-lesson/`)가 있어요.
+- 내 포트폴리오 주소가 있어요(카드 1-7).
 - 강사가 채팅에 올린 명함 벽 저장소: `https://github.com/<강사아이디>/class-wall`
 
-## Fork와 협업자의 차이
+## Fork
+내 것이 아닌 저장소에는 바로 쓸 수 없어요. 내 계정에 복사본(**Fork**)을 만들어 고치고, 원본에 PR로 요청해요.
 ```mermaid
 flowchart LR
-  O["원본 class-wall<br/>(강사)"] -- Fork --> F["내 Fork"]
-  F -- clone --> L["내 컴퓨터"]
-  L -- push --> F
+  O["원본 class-wall<br/>(강사)"] -- Fork --> F["내 복사본"]
   F -- "Pull Request" --> O
 ```
-쓰기 권한이 없으니 내 Fork에서 작업하고 PR로 요청해요.
 
 ## 따라 하기
-1. 명함 벽 저장소의 **Fork → Create fork**를 눌러요. 주소가 `github.com/내아이디/class-wall`이면 성공이에요.
-2. **내 Fork**를 clone하고 브랜치를 만들어요.
-   ```bash
-   cd ~/Desktop/git-class
-   git clone https://github.com/내아이디/class-wall.git
-   cd class-wall
-   git switch -c add-card-내아이디
-   ```
-3. `members/example.json`을 참고해 `members/내아이디.json`을 만들어요. 다른 사람 파일은 건드리지 않아요.
+
+이번에는 내려받지 않고 GitHub 화면에서만 해요.
+
+### 1. 명함 파일 만들기
+1. 명함 벽 저장소의 `members` 폴더로 들어가 **Add file → Create new file**을 눌러요.
+2. Fork가 필요하다는 안내가 나오면 **Fork this repository**를 눌러요.
+3. 파일 이름은 `내아이디.json`이에요.
+4. 아래를 붙여 넣고 내 것으로 바꿔요.
    ```json
    {
      "name": "홍길동",
@@ -39,30 +36,26 @@ flowchart LR
    }
    ```
    `by`는 파일 이름과 같은 아이디, `message`는 60자 이내예요.
-4. 커밋하고 내 Fork로 올려요.
-   ```bash
-   git add members/내아이디.json
-   git commit -m "내아이디 명함 추가"
-   git push -u origin add-card-내아이디
-   ```
-5. 내 Fork에서 **Compare & pull request**를 누르고 위쪽을 확인해요.
-   - **base repository** `<강사아이디>/class-wall` / **base** `main`
-   - **head repository** `내아이디/class-wall` / **compare** `add-card-내아이디`
+
+### 2. PR 보내기
+1. **Commit changes...**(또는 **Propose new file**)를 누르고 메시지에 `내아이디 명함 추가`를 써서 **Propose changes**를 눌러요.
+2. **Create pull request**를 눌러요. 왼쪽이 강사의 `class-wall`의 `main`, 오른쪽이 내 복사본이에요.
 
    ![포크에서 원본으로 보내는 PR: base repository와 head repository](img/11-fork-pr.svg)
-6. 제목 `내아이디 명함 추가`로 **Create pull request**를 눌러요.
-7. PR 아래 **명함 검사**가 돌아요. 초록 체크면 강사가 머지해요. 빨간 X면 **Details**의 오류를 읽고 고쳐 다시 push해요. 같은 PR에 반영돼요.
-8. 머지되고 몇 분 뒤 `https://<강사아이디>.github.io/class-wall/`에서 내 명함을 찾아요.
+3. 제목을 확인하고 **Create pull request**를 한 번 더 눌러요.
 
-## Copilot으로 해 보기 (손으로 한 번 끝낸 뒤에)
-- Chat에 "이 JSON 파일에 문법 오류가 있는지 봐 줘"라고 묻고, 어느 글자가 문제였는지 찾아 직접 고쳐요.
+### 3. 검사 결과 보기
+PR 아래에서 **명함 검사**가 돌아요. 초록 체크면 강사가 머지해요. 빨간 X면 **Details**를 읽고 고쳐요.
+- 고칠 때는 PR의 **Files changed**에서 파일 옆 **⋯ → Edit file**을 눌러요. 같은 PR에 반영돼요.
+
+### 4. 명함 벽 구경하기
+머지되고 몇 분 뒤 `https://<강사아이디>.github.io/class-wall/`에서 내 명함을 찾고, 다른 사람의 포트폴리오도 구경해요.
 
 ## 다 됐는지 확인
 - 내 PR 주소와 명함 벽의 내 명함 캡처를 채팅에 올려요.
 
 ## 막혔을 때
-- **명함 검사가 빨간 X예요**: 대부분 JSON 형식이에요. 쉼표(마지막 줄 뒤는 없음), 큰따옴표, `by`와 파일 이름, `page`가 `https://`로 시작하는지 봐요.
-- **push하니 `Permission denied` / 403**: 원본을 clone했어요. `git remote -v`로 보고 내 Fork를 다시 clone해요.
-- **검사가 "승인 대기"로 멈췄어요**: 처음 기여하는 계정은 강사 승인이 필요해요. 채팅으로 알려 주세요.
-- **PR에 다른 사람 파일이 보여요**: **Files changed**에서 확인하고 `git restore 파일`로 되돌려 다시 커밋해요.
-- **머지됐는데 명함이 안 보여요**: 배포에 몇 분 걸려요. `Ctrl+F5`로 새로고침해요.
+- **명함 검사가 빨간 X예요**: 쉼표(마지막 줄 뒤에는 없어요), 큰따옴표, `by`와 파일 이름, `https://`를 봐요. Copilot Chat에 붙여 넣고 "문법 오류를 찾아 줘"라고 물어도 돼요.
+- **검사가 승인 대기로 멈췄어요**: 처음 기여하는 계정은 강사 승인이 필요해요. 채팅으로 알려 주세요.
+- **파일이 `members` 폴더 밖에 생겼어요**: PR을 닫고 `members` 폴더 안에서 다시 만들어요.
+- **머지됐는데 명함이 안 보여요**: 몇 분 기다렸다가 `Ctrl+F5`로 새로고침해요.
