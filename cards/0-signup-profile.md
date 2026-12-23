@@ -3,7 +3,8 @@
 
 ## 목표
 - GitHub 계정을 만들고 2단계 인증을 켜요.
-- Git과 VS Code 설치를 확인하고, Git에 내 이름과 이메일을 알려 줘요.
+- Git과 VS Code를 설치하고, Git에 내 이름과 이메일을 알려 줘요.
+- VS Code에 GitHub 계정으로 로그인해 Copilot을 켜요.
 
 ## 시작 전 상태
 - 노트북, 인터넷, 받을 수 있는 이메일 주소, 곁에 둔 휴대폰이 있어요.
@@ -11,8 +12,8 @@
 ## 한눈에 보기
 ```mermaid
 flowchart TD
-  A["GitHub 가입"] --> B["프로필 꾸미기"] --> C["2단계 인증"] --> D["noreply 이메일 복사"]
-  D --> E["Git·VS Code<br/>설치 확인"] --> F["git config<br/>이름·이메일"]
+  A["GitHub 가입"] --> B["프로필 꾸미기"] --> C["2단계 인증"]
+  C --> D["Git·VS Code<br/>설치 확인"] --> E["Git에 이름·이메일"] --> F["VS Code에서<br/>GitHub·Copilot 로그인"]
 ```
 
 ## 따라 하기
@@ -41,15 +42,7 @@ flowchart TD
 
 > 학생 인증(GitHub Education)은 선택이에요. 수업 실습은 없어도 다 할 수 있어요.
 
-### 4. 커밋에 쓸 이메일 정하기
-공개 저장소에서는 커밋의 이메일이 보여요. 가림용 주소를 써요.
-
-1. **Settings → Emails** 에서 **Keep my email addresses private** 를 체크해요.
-2. 같은 화면의 `숫자+아이디@users.noreply.github.com` 주소를 복사해 둬요.
-
-   ![설정의 Emails에서 이메일 비공개와 noreply 주소](img/00-emails.svg)
-
-### 5. Git과 VS Code 설치 확인
+### 4. Git과 VS Code 설치 확인
 Windows는 **PowerShell**, macOS는 **터미널**을 열어요.
 
 ```bash
@@ -63,33 +56,37 @@ code --version
 - 설치 후 터미널을 **완전히 닫았다가 다시 열고** 다시 확인해요.
 - macOS는 `git --version` 을 처음 치면 개발자 도구 설치 창이 떠요. **설치**를 눌러요.
 
-### 6. Git에 내 정보 알려 주기
-따옴표 안은 내 것으로 바꿔서 한 줄씩 입력해요.
+### 5. Git에 내 정보 알려 주기
+커밋에 찍힐 이름과 이메일이에요. 따옴표 안을 내 것으로 바꿔 한 줄씩 붙여 넣어요.
 
 ```bash
 git config --global user.name "내 이름 또는 아이디"
-git config --global user.email "숫자+아이디@users.noreply.github.com"
-git config --global init.defaultBranch main
-git config --global pull.rebase false
-git config --global core.editor "code --wait"
+git config --global user.email "GitHub에 가입한 이메일"
 ```
 
-- `user.name`, `user.email`: 커밋에 찍히는 정보
-- `init.defaultBranch main`: 새 저장소의 기본 브랜치 이름
-- `pull.rebase false`: `git pull` 때 헷갈리는 안내가 안 뜨게 해요.
-- `core.editor`: Git 편집기를 VS Code로 열어요. `code --version` 이 나올 때만 입력해요.
+공개 저장소의 커밋에서는 이 이메일을 누구나 볼 수 있어요. 공개해도 괜찮은 이메일로 가입하고 넣어요.
 
-`user.name=`, `user.email=` 줄이 보이면 돼요.
+확인해요. `user.name=`, `user.email=` 줄이 보이면 돼요.
 
 ```bash
 git config --global --list
 ```
 
+### 6. VS Code에서 GitHub과 Copilot 로그인
+1. VS Code를 열고 왼쪽 아래 사람 모양(**Accounts**)이나 위쪽 Copilot 아이콘에서 **Sign in**을 눌러요.
+2. 브라우저가 열리면 GitHub 계정으로 허용해요. 구독이 없으면 무료 플랜(Copilot Free)이에요.
+3. `Ctrl+Alt+I`(macOS `Ctrl+Cmd+I`)로 **Chat**을 열고 "안녕, 한 줄로 인사해 줘"라고 물어요. 답이 오면 끝이에요.
+
+   ![VS Code Copilot Chat: Ask 모드와 질문 칸](img/08-copilot-chat.svg)
+
+Copilot 무료 플랜은 한 달 사용량이 정해져 있어요. 수업 전에는 많이 쓰지 말고 아껴 둬요.
+
 ## 다 됐는지 확인
 채팅에 올려 주세요.
 1. 내 프로필 주소 (`https://github.com/내아이디`)
-2. `git --version`, `code --version`, `git config --global --list` 결과가 같이 보이는 스크린샷
-3. 2단계 인증을 켰는지 예/아니요
+2. `git --version`과 `git config --global --list` 결과가 보이는 스크린샷
+3. Copilot이 답한 화면
+4. 2단계 인증을 켰는지 예/아니요
 
 ## 막혔을 때
 - **아이디가 이미 사용 중이래요.**
