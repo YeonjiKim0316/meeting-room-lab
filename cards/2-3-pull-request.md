@@ -21,7 +21,7 @@ flowchart LR
 ### 1. PR 열기
 1. GitHub 저장소에서 **Compare & pull request**를 눌러요.
 2. base는 `main`, compare는 `feature/hobby`예요.
-3. 제목은 `좋아하는 것에 취미 추가`, 본문 첫 줄은 `Closes #2`예요. 번호는 내 이슈 번호로 바꿔요.
+3. 제목은 `좋아하는 것에 취미 추가`, 본문 첫 줄은 `Closes #1`예요. 번호는 내 이슈 번호로 바꿔요.
 4. **Create pull request**를 눌러요.
 
    ![PR 만들기 화면: base와 compare, 제목, 본문의 Closes, 만들기 버튼](img/10-open-pr.svg)
