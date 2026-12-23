@@ -26,7 +26,7 @@ sequenceDiagram
 1. **Settings → Collaborators → Add people**로 짝을 초대해요.
 
    ![저장소 설정의 Collaborators에서 Add people](img/09-collaborators.svg)
-2. 짝이 수락하면 이슈 `배운 것에 Pull Request 추가하기`를 만들고 **Assignees**에 짝을 골라요.
+2. 짝이 수락하면 카드 2-1에서 만든 이슈 `배운 것에 Pull Request 추가하기`를 열고 **Assignees**에서 짝을 골라요.
 
 ### 2. 짝: 받아서 고치기
 1. 메일이나 GitHub 알림에서 **Accept invitation**을 눌러요.
