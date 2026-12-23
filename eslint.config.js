@@ -1,4 +1,4 @@
-// 코드 검사(lint) 규칙이에요. GitHub Actions의 lint 작업이 써요.
+// 코드 검사(lint) 규칙이에요. 4일차 5교시에 CI에 붙여요.
 module.exports = [
   {
     files: ["**/*.js"],
